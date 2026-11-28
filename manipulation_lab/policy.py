@@ -101,8 +101,18 @@ class PPO:
                 kl = float(np.mean(np.sum((means - pred[:, :2])**2, axis=1) / (2 * SIGMA**2)))
                 if self.name == "ppo_kl" and kl > .018:
                     break
-            history.append(dict(step=offset + len(z), reward=float(reward.mean()), kl=kl,
-                                update_epochs=used_epochs, completed=int(success.sum())))
+            post = np.einsum("bi,bic->bc", z, self.params[route])
+            log_ratio = np.sum((sample-pred[:, :2])**2 - (sample-post[:, :2])**2, axis=1)/(2*SIGMA**2)
+            ratio = np.exp(np.clip(log_ratio, -20, 20))
+            surrogate = np.minimum(ratio*advantage, np.clip(ratio,.8,1.2)*advantage)
+            history.append(dict(step=offset+len(z), samples=len(z), reward=float(reward.mean()),
+                                kl=kl, update_epochs=used_epochs, completed=int(success.sum()),
+                                episode_ends=int(boundary.sum()), actor_loss=float(-surrogate.mean()),
+                                critic_mse=float(np.mean((returns-post[:,2])**2)),
+                                clip_fraction=float(np.mean(abs(ratio-1)>.2)),
+                                gaussian_entropy=float(np.log(2*np.pi*np.e*SIGMA**2)),
+                                route_counts=np.bincount(route,minlength=len(self.params)).tolist(),
+                                actor_weight_l2=float(np.linalg.norm(self.params[:,:,:2]))))
         return history
 
     def update(self, z, route, sample, old, adv, returns):

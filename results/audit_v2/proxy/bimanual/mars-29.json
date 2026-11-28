@@ -1,0 +1,290 @@
+[
+  {
+    "step": 512,
+    "samples": 512,
+    "reward": 0.08937419114497694,
+    "kl": 0.0193536552593328,
+    "update_epochs": 5,
+    "completed": 9,
+    "episode_ends": 9,
+    "actor_loss": -0.026426821429071767,
+    "critic_mse": 0.9519767861042466,
+    "clip_fraction": 0.244140625,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      257,
+      255
+    ],
+    "actor_weight_l2": 0.04293320227367861
+  },
+  {
+    "step": 1024,
+    "samples": 512,
+    "reward": 0.07854496962135686,
+    "kl": 0.030905790105045492,
+    "update_epochs": 5,
+    "completed": 7,
+    "episode_ends": 7,
+    "actor_loss": -0.023210792897708506,
+    "critic_mse": 0.5235871027019725,
+    "clip_fraction": 0.283203125,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      238,
+      274
+    ],
+    "actor_weight_l2": 0.06072096580971957
+  },
+  {
+    "step": 1536,
+    "samples": 512,
+    "reward": 0.0636302091356911,
+    "kl": 0.01906802502528123,
+    "update_epochs": 5,
+    "completed": 7,
+    "episode_ends": 8,
+    "actor_loss": -0.026612703159321627,
+    "critic_mse": 0.39768298096556376,
+    "clip_fraction": 0.26171875,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      287,
+      225
+    ],
+    "actor_weight_l2": 0.07013434589301953
+  },
+  {
+    "step": 2048,
+    "samples": 512,
+    "reward": 0.08661958392894803,
+    "kl": 0.01887880043847775,
+    "update_epochs": 5,
+    "completed": 8,
+    "episode_ends": 8,
+    "actor_loss": -0.02759231437270611,
+    "critic_mse": 0.37512732086225153,
+    "clip_fraction": 0.20703125,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      243,
+      269
+    ],
+    "actor_weight_l2": 0.08203939569532841
+  },
+  {
+    "step": 2560,
+    "samples": 512,
+    "reward": 0.11162044945169226,
+    "kl": 0.022708000348243128,
+    "update_epochs": 5,
+    "completed": 11,
+    "episode_ends": 11,
+    "actor_loss": -0.018838874278245432,
+    "critic_mse": 0.4540084913042911,
+    "clip_fraction": 0.255859375,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      307,
+      205
+    ],
+    "actor_weight_l2": 0.09422822182114919
+  },
+  {
+    "step": 3072,
+    "samples": 512,
+    "reward": 0.05247978378640747,
+    "kl": 0.013939526121423825,
+    "update_epochs": 5,
+    "completed": 5,
+    "episode_ends": 7,
+    "actor_loss": -0.028668608824653302,
+    "critic_mse": 0.24120255550290134,
+    "clip_fraction": 0.173828125,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      304,
+      208
+    ],
+    "actor_weight_l2": 0.09730983118452508
+  },
+  {
+    "step": 3584,
+    "samples": 512,
+    "reward": 0.05464900038620661,
+    "kl": 0.021994723695310397,
+    "update_epochs": 5,
+    "completed": 5,
+    "episode_ends": 7,
+    "actor_loss": -0.027164562521445224,
+    "critic_mse": 0.32571832009973256,
+    "clip_fraction": 0.2578125,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      348,
+      164
+    ],
+    "actor_weight_l2": 0.10795770615506238
+  },
+  {
+    "step": 4096,
+    "samples": 512,
+    "reward": 0.07471937946231119,
+    "kl": 0.024586812962620688,
+    "update_epochs": 5,
+    "completed": 8,
+    "episode_ends": 9,
+    "actor_loss": -0.028291523643186836,
+    "critic_mse": 0.3083256640502017,
+    "clip_fraction": 0.357421875,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      321,
+      191
+    ],
+    "actor_weight_l2": 0.11263739833617414
+  },
+  {
+    "step": 4608,
+    "samples": 512,
+    "reward": 0.07127145333294498,
+    "kl": 0.021370022824604328,
+    "update_epochs": 5,
+    "completed": 6,
+    "episode_ends": 6,
+    "actor_loss": -0.02821986819854083,
+    "critic_mse": 0.12727321721316445,
+    "clip_fraction": 0.265625,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      310,
+      202
+    ],
+    "actor_weight_l2": 0.11795700221800177
+  },
+  {
+    "step": 5120,
+    "samples": 512,
+    "reward": 0.08177750960823246,
+    "kl": 0.019136297198121485,
+    "update_epochs": 5,
+    "completed": 8,
+    "episode_ends": 9,
+    "actor_loss": -0.021275050219318623,
+    "critic_mse": 0.22287009824772258,
+    "clip_fraction": 0.2421875,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      277,
+      235
+    ],
+    "actor_weight_l2": 0.12120773020923786
+  },
+  {
+    "step": 5632,
+    "samples": 512,
+    "reward": 0.06675599827463814,
+    "kl": 0.020220777109101473,
+    "update_epochs": 5,
+    "completed": 7,
+    "episode_ends": 8,
+    "actor_loss": -0.023448888023155534,
+    "critic_mse": 0.36243982984095185,
+    "clip_fraction": 0.291015625,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      358,
+      154
+    ],
+    "actor_weight_l2": 0.12862272393090446
+  },
+  {
+    "step": 6144,
+    "samples": 512,
+    "reward": 0.09676766138025991,
+    "kl": 0.030469964815689626,
+    "update_epochs": 5,
+    "completed": 9,
+    "episode_ends": 9,
+    "actor_loss": -0.023154428784138564,
+    "critic_mse": 0.16537004084228407,
+    "clip_fraction": 0.318359375,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      286,
+      226
+    ],
+    "actor_weight_l2": 0.13717107442599571
+  },
+  {
+    "step": 6656,
+    "samples": 512,
+    "reward": 0.09399971349556308,
+    "kl": 0.016171228536751348,
+    "update_epochs": 5,
+    "completed": 9,
+    "episode_ends": 9,
+    "actor_loss": -0.02906897492006047,
+    "critic_mse": 0.27218175986246945,
+    "clip_fraction": 0.224609375,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      322,
+      190
+    ],
+    "actor_weight_l2": 0.13793217425769863
+  },
+  {
+    "step": 7168,
+    "samples": 512,
+    "reward": 0.09164381655957987,
+    "kl": 0.017832520431183975,
+    "update_epochs": 5,
+    "completed": 9,
+    "episode_ends": 9,
+    "actor_loss": -0.026347065368719683,
+    "critic_mse": 0.10876776069815938,
+    "clip_fraction": 0.2265625,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      279,
+      233
+    ],
+    "actor_weight_l2": 0.13910106141609427
+  },
+  {
+    "step": 7680,
+    "samples": 512,
+    "reward": 0.0803599359797119,
+    "kl": 0.020053052771896663,
+    "update_epochs": 5,
+    "completed": 7,
+    "episode_ends": 7,
+    "actor_loss": -0.027689008184563844,
+    "critic_mse": 0.08882299225915853,
+    "clip_fraction": 0.28125,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      270,
+      242
+    ],
+    "actor_weight_l2": 0.14831442104224454
+  },
+  {
+    "step": 8192,
+    "samples": 512,
+    "reward": 0.08882102821354426,
+    "kl": 0.016727824171787038,
+    "update_epochs": 5,
+    "completed": 8,
+    "episode_ends": 8,
+    "actor_loss": -0.027717949042133413,
+    "critic_mse": 0.07537311562111143,
+    "clip_fraction": 0.240234375,
+    "gaussian_entropy": 0.14372977047612678,
+    "route_counts": [
+      255,
+      257
+    ],
+    "actor_weight_l2": 0.15380111047856504
+  }
+]

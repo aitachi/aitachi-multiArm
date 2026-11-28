@@ -1,5 +1,7 @@
 # Aitachi MultiArm
 
+[Training audit: per-update metrics, held-out outcomes and physical traces](results/audit_v2/README.md)
+
 **Language-conditioned bimanual manipulation with OpenArmX V10, MuJoCo and ROS 2 Humble**
 
 [简体中文](README.zh-CN.md) · [Experiment report (HTML, Chinese)](report.html) · [Episode audit](logs/tabletop-audit.json)

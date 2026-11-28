@@ -25,10 +25,10 @@ def features(word, stage, x):
     return np.r_[indicator.ravel(), indicator.ravel() * (x - 0.22) * 100]
 
 
-def train(path):
+def examples(seeds):
     inputs = []
     outputs = []
-    for seed in range(40, 72):
+    for seed in seeds:
         x = 0.22 + np.random.default_rng(seed).uniform(-0.013, 0.013)
         for word, task in COMMANDS.items():
             _, stages = script(task, x)
@@ -36,7 +36,11 @@ def train(path):
                 _, l, r = stages[min(i, len(stages) - 1)]
                 inputs.append(features(word, i, x))
                 outputs.append(np.r_[l, r, float(i >= len(stages) - 1)])
-    x, y = np.array(inputs), np.array(outputs)
+    return np.array(inputs), np.array(outputs)
+
+
+def train(path, seeds=range(40,72)):
+    x,y=examples(seeds)
     weights = np.linalg.solve(x.T @ x + 1e-8 * np.eye(x.shape[1]), x.T @ y)
     np.savez(path, weights=weights)
 

@@ -1,0 +1,289 @@
+task,seed,disabled,success,localization_error_mm,final_error_mm,peak_contact_depth_mm,worst_pair,worst_stage,events,method,train_seed,condition,wall_s,missing,terminal_passed,sim_s
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,firm,0,nominal,0.4845724099996005,,True,6.399999999999517
+drawer,2210,none,0,0.457,151.84,0.7,table / block,settle,,loose,0,nominal,0.4233189200003835,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2210,none,0,0.457,126.28,0.85,openarmx_left_right_finger_pad / handle,clear,,masked,0,nominal,0.41325259099903633,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,17,nominal,0.39003427300121984,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,29,nominal,0.3981024709992198,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,43,nominal,0.3538687310010573,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,17,nominal,0.4112920199986547,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,29,nominal,0.392530398999952,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,43,nominal,0.3888580519997049,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,17,nominal,0.41905095299989625,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,29,nominal,0.4196151420001115,,True,6.399999999999517
+drawer,2210,none,1,0.457,0.85,4.46,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,43,nominal,0.4078635789992404,,True,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,firm,0,bias20,0.4277985179996904,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,123.23,7.2,openarmx_left_left_finger_pad / end-1,approach,,loose,0,bias20,0.36794221799937077,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2210,none,0,0.457,122.75,11.19,openarmx_left_left_finger_pad / handle,approach,,masked,0,bias20,0.3524558739991335,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,17,bias20,0.3938851809998596,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,29,bias20,0.3959632360001706,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,43,bias20,0.35323492899988196,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,17,bias20,0.4128920040002413,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,29,bias20,0.4209676999998919,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,43,bias20,0.3969940859988128,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,17,bias20,0.4296936259997892,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,29,bias20,0.40955738599950564,lift,False,6.399999999999517
+drawer,2210,none,0,0.457,153.41,12.06,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,43,bias20,0.4141850960004376,lift,False,6.399999999999517
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,firm,0,nominal,0.4971465190010349,,True,9.599999999999875
+handoff,2210,none,0,1.465,274.84,0.7,table / block,settle,,loose,0,nominal,0.4528191169993079,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2210,none,0,1.465,259.88,7.3,table / block,pinch,,masked,0,nominal,0.3545746159998089,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,17,nominal,0.4112833650015091,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,29,nominal,0.41211001300143835,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,43,nominal,0.4072544500013464,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,nominal,0.40671414800090133,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,nominal,0.43005773200093245,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,nominal,0.4145984580009099,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,nominal,0.4198496740009432,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,nominal,0.4400736150000739,,True,9.599999999999875
+handoff,2210,none,1,1.465,23.73,6.81,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,nominal,0.429806224999993,,True,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,firm,0,bias20,0.41788142599943967,,False,9.599999999999875
+handoff,2210,none,0,1.465,274.8,0.7,table / block,settle,,loose,0,bias20,0.4139253860012104,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2210,none,0,1.465,260.17,5.99,table / block,pinch,,masked,0,bias20,0.2994078840001748,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,17,bias20,0.45003342800009705,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,29,bias20,0.43818292200012365,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,43,bias20,0.40388510699995095,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,bias20,0.4411447180009418,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,bias20,0.4693745599997783,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,bias20,0.4133983200008515,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,bias20,0.40407120199961355,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,bias20,0.4385259569990012,,False,9.599999999999875
+handoff,2210,none,0,1.465,56.98,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,bias20,0.4355839309992007,,False,9.599999999999875
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,firm,0,nominal,5.77539334299945,,True,6.399999999999517
+fold,2210,none,0,0.538,119.51,5.11,table / cloth,settle,,loose,0,nominal,2.633041764000154,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.51,5.11,table / cloth,settle,,masked,0,nominal,2.5457759410001017,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,17,nominal,5.736038085000473,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,29,nominal,5.74856639599966,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,43,nominal,5.771562549000009,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,17,nominal,5.726462051999988,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,29,nominal,5.748652668999057,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,43,nominal,5.7664694679988315,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,17,nominal,5.7290195590012445,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,29,nominal,5.753205758001059,,True,6.399999999999517
+fold,2210,none,1,0.538,7.09,8.16,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,43,nominal,5.771489986000233,,True,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,firm,0,bias20,2.8901437669992447,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,loose,0,bias20,2.7354257909992157,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.51,5.11,table / cloth,settle,,masked,0,bias20,2.5135993420008163,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,ppo,17,bias20,2.951008436999473,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,ppo,29,bias20,2.9081811200012453,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,ppo,43,bias20,2.9168285529995046,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,pca_token,17,bias20,2.912557392000963,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,pca_token,29,bias20,2.9200701720001234,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,pca_token,43,bias20,2.9100672969998413,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,routed_token,17,bias20,2.912763824000649,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,routed_token,29,bias20,2.9053923890005535,edge_lift two_tabs,False,6.399999999999517
+fold,2210,none,0,0.538,119.52,5.11,table / cloth,settle,,routed_token,43,bias20,2.9050673860001552,edge_lift two_tabs,False,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,firm,0,nominal,0.3273626520003745,,True,6.399999999999517
+drawer,2211,none,0,0.201,151.84,0.7,table / block,settle,,loose,0,nominal,0.31010797999988426,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2211,none,0,0.201,126.27,0.85,openarmx_left_right_finger_pad / handle,clear,,masked,0,nominal,0.29638186400006816,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,17,nominal,0.3610066090004693,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,29,nominal,0.3583102760003385,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,43,nominal,0.3660383059996093,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,17,nominal,0.3629474429999391,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,29,nominal,0.36500669099950755,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,43,nominal,0.3677906049997546,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,17,nominal,0.3747697369999514,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,29,nominal,0.36338699999942037,,True,6.399999999999517
+drawer,2211,none,1,0.201,0.95,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,43,nominal,0.3739815799999633,,True,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,firm,0,bias20,0.37284367400025076,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,123.2,7.07,openarmx_left_left_finger_pad / end-1,approach,,loose,0,bias20,0.34502986100051203,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2211,none,0,0.201,122.72,11.19,openarmx_left_left_finger_pad / handle,approach,,masked,0,bias20,0.3530777930009208,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,17,bias20,0.4095562060010707,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,29,bias20,0.36767168500045955,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,43,bias20,0.37512086700007785,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,17,bias20,0.3453375339995546,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,29,bias20,0.3608103389997268,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,43,bias20,0.38371188299970527,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,17,bias20,0.3688618880005379,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,29,bias20,0.33768760100065265,lift,False,6.399999999999517
+drawer,2211,none,0,0.201,150.94,12.39,openarmx_left_right_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,43,bias20,0.39855035100117675,lift,False,6.399999999999517
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,firm,0,nominal,0.44741143800092686,,True,9.599999999999875
+handoff,2211,none,0,1.279,274.84,0.7,table / block,settle,,loose,0,nominal,0.3642608709997148,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2211,none,0,1.279,259.83,7.31,table / block,pinch,,masked,0,nominal,0.27081486599854543,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,17,nominal,0.40462775100058934,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,29,nominal,0.4385008099998231,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,43,nominal,0.4439268499991158,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,nominal,0.4367467840002064,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,nominal,0.4308764430006704,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,nominal,0.4208031710004434,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,nominal,0.4038722969999071,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,nominal,0.4383240189999924,,True,9.599999999999875
+handoff,2211,none,1,1.279,23.9,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,nominal,0.4392158160007966,,True,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,firm,0,bias20,0.4030711909999809,,False,9.599999999999875
+handoff,2211,none,0,1.279,274.8,0.7,table / block,settle,,loose,0,bias20,0.40561946599882504,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2211,none,0,1.279,260.14,6.01,table / block,pinch,,masked,0,bias20,0.29792336100035754,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,17,bias20,0.4072542750000139,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,29,bias20,0.4071328270001686,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,43,bias20,0.40162368300116214,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,bias20,0.4047632080000767,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,bias20,0.4055559110001923,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,bias20,0.39760463499987964,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,bias20,0.40359115399951406,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,bias20,0.41100529200048186,,False,9.599999999999875
+handoff,2211,none,0,1.279,61.92,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,bias20,0.39758863499992003,,False,9.599999999999875
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,firm,0,nominal,5.753307761000542,,True,6.399999999999517
+fold,2211,none,0,1.259,119.52,5.03,table / cloth,settle,,loose,0,nominal,2.670862113998737,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.5,5.03,table / cloth,settle,,masked,0,nominal,2.494632793001074,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,17,nominal,5.644170134999513,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,29,nominal,5.685702922000928,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,43,nominal,5.659392630999719,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,17,nominal,5.651358433999121,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,29,nominal,5.74728533599955,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,43,nominal,5.656861083998592,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,17,nominal,5.6421797839993815,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,29,nominal,5.7357110350003495,,True,6.399999999999517
+fold,2211,none,1,1.259,7.07,8.23,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,43,nominal,5.690775223001765,,True,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,firm,0,bias20,2.888998308000737,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.51,5.03,table / cloth,settle,,loose,0,bias20,2.7691793920002965,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.5,5.03,table / cloth,settle,,masked,0,bias20,2.489759784000853,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,ppo,17,bias20,3.026702311999543,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,ppo,29,bias20,2.903539389000798,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,ppo,43,bias20,2.9153362500001094,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,pca_token,17,bias20,2.994353094998587,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,pca_token,29,bias20,2.923131033001482,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,pca_token,43,bias20,2.881202384000062,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,routed_token,17,bias20,2.916445281000051,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,routed_token,29,bias20,2.9415685149997444,edge_lift two_tabs,False,6.399999999999517
+fold,2211,none,0,1.259,119.53,5.03,table / cloth,settle,,routed_token,43,bias20,2.931567632000224,edge_lift two_tabs,False,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,firm,0,nominal,0.3341687770007411,,True,6.399999999999517
+drawer,2212,none,0,-0.437,151.83,0.7,table / block,settle,,loose,0,nominal,0.2868433849998837,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2212,none,0,-0.437,126.26,0.85,openarmx_left_right_finger_pad / handle,clear,,masked,0,nominal,0.32917290199839044,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,17,nominal,0.417781672998899,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,29,nominal,0.33520483299980697,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,43,nominal,0.3281454339994525,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,17,nominal,0.3232635879994632,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,29,nominal,0.3255700629997591,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,43,nominal,0.3411035989993252,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,17,nominal,0.3492699509988597,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,29,nominal,0.3447867249997216,,True,6.399999999999517
+drawer,2212,none,1,-0.437,0.77,4.49,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,43,nominal,0.3290352690000873,,True,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,firm,0,bias20,0.3372537069990358,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,122.96,6.76,openarmx_left_left_finger_pad / end-1,approach,,loose,0,bias20,0.2852545870009635,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2212,none,0,-0.437,122.65,11.18,openarmx_left_left_finger_pad / handle,approach,,masked,0,bias20,0.2891702119995898,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,ppo,17,bias20,0.3557128129996272,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,ppo,29,bias20,0.33668111200131534,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,ppo,43,bias20,0.3304011589989386,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,pca_token,17,bias20,0.39914582399978826,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,pca_token,29,bias20,0.39190530000087165,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,pca_token,43,bias20,0.34801478600093105,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,routed_token,17,bias20,0.4274083319996862,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,routed_token,29,bias20,0.4138413170003332,lift,False,6.399999999999517
+drawer,2212,none,0,-0.437,136.47,6.76,openarmx_left_left_finger_pad / end-1,approach,left_pinch pull right_pinch,routed_token,43,bias20,0.3900930940017133,lift,False,6.399999999999517
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,firm,0,nominal,0.4910906269997213,,True,9.599999999999875
+handoff,2212,none,0,0.556,274.84,0.7,table / block,settle,,loose,0,nominal,0.42453690900038055,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2212,none,0,0.556,259.46,7.35,table / block,pinch,,masked,0,nominal,0.33460991099855164,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,ppo,17,nominal,0.42368710699884105,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,ppo,29,nominal,0.4306468760005373,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,ppo,43,nominal,0.41159461600000213,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,nominal,0.4021249509987683,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,nominal,0.4113797659992997,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,nominal,0.3998635110001487,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,nominal,0.40119857500030776,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,nominal,0.4522952970000915,,True,9.599999999999875
+handoff,2212,none,1,0.556,20.91,7.19,table / block,place,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,nominal,0.42606004899971595,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,firm,0,bias20,0.42174703300042893,,True,9.599999999999875
+handoff,2212,none,0,0.556,274.8,0.7,table / block,settle,,loose,0,bias20,0.4316983099997742,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2212,none,0,0.556,260.04,6.07,table / block,pinch,,masked,0,bias20,0.3127537439995649,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,17,bias20,0.4138004699998419,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,29,bias20,0.4117912449983123,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,43,bias20,0.41110122200007027,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,bias20,0.411994294001488,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,bias20,0.4169862100006867,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,bias20,0.4172138240010099,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,bias20,0.40957914699902176,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,bias20,0.41350229700037744,,True,9.599999999999875
+handoff,2212,none,1,0.556,5.31,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,bias20,0.41376275299990084,,True,9.599999999999875
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,firm,0,nominal,5.731394542999624,,True,6.399999999999517
+fold,2212,none,0,0.549,119.51,5.35,table / cloth,settle,,loose,0,nominal,2.64688372099954,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.5,5.35,table / cloth,settle,,masked,0,nominal,2.5260805890011397,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,17,nominal,5.810023631000149,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,29,nominal,5.787305114999981,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,43,nominal,5.71646438100106,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,17,nominal,5.784805560000677,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,29,nominal,5.7224804570014385,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,43,nominal,5.692975552999997,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,17,nominal,5.692530846999944,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,29,nominal,5.737685985001008,,True,6.399999999999517
+fold,2212,none,1,0.549,7.1,8.27,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,43,nominal,5.697743389000607,,True,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,firm,0,bias20,2.8898645249992114,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,loose,0,bias20,2.776016363000963,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.5,5.35,table / cloth,settle,,masked,0,bias20,2.575278939999407,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,ppo,17,bias20,2.953565546000391,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,ppo,29,bias20,2.9428416499995365,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,ppo,43,bias20,2.8981786309996096,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,pca_token,17,bias20,2.9315793559999292,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,pca_token,29,bias20,2.9333679669998673,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,pca_token,43,bias20,2.9110495429995353,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,routed_token,17,bias20,2.926282705000631,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,routed_token,29,bias20,2.9265016410008684,edge_lift two_tabs,False,6.399999999999517
+fold,2212,none,0,0.549,119.52,5.35,table / cloth,settle,,routed_token,43,bias20,2.9093378510006005,edge_lift two_tabs,False,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,firm,0,nominal,0.3602541860000201,,True,6.399999999999517
+drawer,2213,none,0,0.376,151.82,0.7,table / block,settle,,loose,0,nominal,0.2961122039996553,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2213,none,0,0.376,126.24,0.86,openarmx_left_right_finger_pad / handle,clear,,masked,0,nominal,0.2692518240000936,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,17,nominal,0.32599285099968256,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,29,nominal,0.3291779099999985,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,ppo,43,nominal,0.3261797020004451,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,17,nominal,0.3259084569999686,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,29,nominal,0.3259567969998898,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,pca_token,43,nominal,0.32944001099895104,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,17,nominal,0.3304008880004403,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,29,nominal,0.3249345619988162,,True,6.399999999999517
+drawer,2213,none,1,0.376,0.99,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch,routed_token,43,nominal,0.3245881269995152,,True,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,firm,0,bias20,0.34252973300135636,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,123.26,7.24,openarmx_left_left_finger_pad / end-1,approach,,loose,0,bias20,0.27659826000126486,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2213,none,0,0.376,122.7,11.29,openarmx_left_left_finger_pad / handle,approach,,masked,0,bias20,0.2993565939996188,left_pinch lift pull right_pinch,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,17,bias20,0.34564255900113494,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,29,bias20,0.33767094900031225,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,ppo,43,bias20,0.3342956759988738,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,17,bias20,0.33854117400005634,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,29,bias20,0.3392498359989986,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,pca_token,43,bias20,0.33711370499986515,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,17,bias20,0.33709613800056104,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,29,bias20,0.33874967399970046,lift,False,6.399999999999517
+drawer,2213,none,0,0.376,153.5,11.42,openarmx_left_left_finger_pad / handle,pull_lift,left_pinch pull right_pinch,routed_token,43,bias20,0.3368962399999873,lift,False,6.399999999999517
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,firm,0,nominal,0.4105291429987119,,True,9.599999999999875
+handoff,2213,none,0,1.287,274.84,0.7,table / block,settle,,loose,0,nominal,0.36367931100176065,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2213,none,0,1.287,260.21,7.33,table / block,pinch,,masked,0,nominal,0.26091347399960796,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,17,nominal,0.40443414299988945,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,29,nominal,0.42843206399993505,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,ppo,43,nominal,0.4189444949988683,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,nominal,0.40496860700113757,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,nominal,0.4443436970013863,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,nominal,0.445985534999636,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,nominal,0.4128164960002323,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,nominal,0.4435113449999335,,True,9.599999999999875
+handoff,2213,none,1,1.287,23.59,6.8,table / block,release,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,nominal,0.4352319339996029,,True,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,firm,0,bias20,0.4050011960007396,,False,9.599999999999875
+handoff,2213,none,0,1.287,274.81,0.7,table / block,settle,,loose,0,bias20,0.4038347160003468,left_pinch lift overlap receiver_alone right_pinch,False,9.599999999999875
+handoff,2213,none,0,1.287,260.63,6.02,table / block,pinch,,masked,0,bias20,0.30259335200025816,left_pinch lift overlap receiver_alone right_pinch,False,6.399999999999517
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,17,bias20,0.40416794100019615,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,29,bias20,0.41013162399940484,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,ppo,43,bias20,0.40065696599958756,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,17,bias20,0.3991506729998946,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,29,bias20,0.40850474999933795,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,pca_token,43,bias20,0.3989977199998975,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,17,bias20,0.3999664510010916,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,29,bias20,0.4074416759995074,,False,9.599999999999875
+handoff,2213,none,0,1.287,61.64,5.57,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch,routed_token,43,bias20,0.3977325510004448,,False,9.599999999999875
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,firm,0,nominal,5.726881648000926,,True,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,loose,0,nominal,2.6228545699996175,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.5,5.06,table / cloth,settle,,masked,0,nominal,2.466319339999245,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,17,nominal,5.743454341998586,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,29,nominal,5.779044507000435,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,ppo,43,nominal,5.725900605000788,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,17,nominal,5.740836241000579,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,29,nominal,5.813391398000022,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,pca_token,43,nominal,5.716415200000483,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,17,nominal,5.73349362099907,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,29,nominal,5.790682863998882,,True,6.399999999999517
+fold,2213,none,1,0.526,7.13,8.22,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs,routed_token,43,nominal,5.718504643000415,,True,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,firm,0,bias20,2.8933114550000028,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.51,5.06,table / cloth,settle,,loose,0,bias20,2.73383315799947,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.5,5.06,table / cloth,settle,,masked,0,bias20,2.467042219999712,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,ppo,17,bias20,2.931356451999818,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,ppo,29,bias20,2.923280181001246,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,ppo,43,bias20,2.889135997000267,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,pca_token,17,bias20,2.934420734998639,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,pca_token,29,bias20,2.9405775839986745,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,pca_token,43,bias20,2.8909843870005716,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,routed_token,17,bias20,2.9429082949991425,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,routed_token,29,bias20,2.932263578999482,edge_lift two_tabs,False,6.399999999999517
+fold,2213,none,0,0.526,119.52,5.06,table / cloth,settle,,routed_token,43,bias20,2.903851258999566,edge_lift two_tabs,False,6.399999999999517

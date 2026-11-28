@@ -138,6 +138,7 @@ def episode(
     transport=None,
     grasp_policy=None,
     contact_profile="standard",
+    diagnostics=None,
 ):
     offset = np.random.default_rng(seed).uniform(-0.013, 0.013)
     x = 0.22 + offset
@@ -209,10 +210,12 @@ def episode(
             grip_gap = grasp_policy(int(saw_pinch), forces)
             saw_pinch = stage == "pinch"
         for p in poses:
-            if p[3] == CLOSED:
+            if p[3] == CLOSED or (grip_gap is not None and abs(p[3]-CLOSED)<1e-5):
                 p[3] = np.clip(
                     grip_gap if grip_gap is not None else p[3] + grip_adjust, 0, 0.018
                 )
+        if diagnostics is not None:
+            diagnostics.setdefault("commands", []).append(dict(stage=stage,left_gap_m=float(poses[0][3]),right_gap_m=float(poses[1][3])))
         if task == "fold":
             for side, p in zip(SIDES, poses):
                 if p[3] > 0.020:
@@ -357,6 +360,14 @@ def episode(
                 and np.all(abs(local[:2]) + half_extent[:2] < [0.062, 0.092])
                 and d.joint("rail").qpos[0] > 0.065
             )
+    if diagnostics is not None:
+        diagnostics.update(required_events=sorted(required),missing_events=sorted(required-events),
+                           terminal_passed=bool(passed),sim_s=float(d.time),stage_trace=rows)
+        if task=="fold":
+            diagnostics.update(mirror_mm=1000*mirror,anchor_mm=1000*anchor,max_z_m=float(pts[:,:,2].max()))
+        else:
+            diagnostics.update(supported=bool(supported),terminal_speed_norm=float(np.linalg.norm(d.joint("payload_free").qvel)))
+            if task=="drawer":diagnostics.update(rail_m=float(d.joint("rail").qpos[0]))
     return dict(
         task=task,
         seed=seed,

@@ -63,10 +63,12 @@ class Policy:
         a = int(self.rng.choice(3, p=p) if train else p.argmax())
         return a, (z, route, a, p[a], z @ self.critic[route])
 
-    def update(self, batch):
+    def update(self, batch, log=None):
         adv = np.array([ret - record[-1] for record, ret in batch])
         adv = (adv - adv.mean()) / (adv.std() + 1e-8)
-        for _ in range(4):
+        if log is not None:
+            prior=np.array([prob(z@self.actor[k]) for (z,k,*_),ret in batch])
+        for iteration in range(4):
             actor = np.zeros_like(self.actor)
             critic = np.zeros_like(self.critic)
             for ((z, k, a, old, _), ret), v in zip(batch, adv):
@@ -77,12 +79,25 @@ class Policy:
                 critic[k] += z * (ret - z @ self.critic[k])
             self.actor += 0.32 * actor / len(batch)
             self.critic += 0.13 * critic / len(batch)
+            if log is not None:
+                after=np.array([prob(z@self.actor[k]) for (z,k,*_),ret in batch])
+                actions=[r[2] for r,ret in batch]
+                ratios=after[np.arange(len(batch)),actions]/prior[np.arange(len(batch)),actions]
+                targets=np.array([ret for r,ret in batch])
+                values=np.array([z@self.critic[k] for (z,k,*_),ret in batch])
+                log(dict(inner=iteration+1,actor_loss=float(-np.minimum(ratios*adv,np.clip(ratios,.8,1.2)*adv).mean()),
+                         critic_mse=float(np.mean((targets-values)**2)),entropy=float(-np.mean(np.sum(after*np.log(after),axis=1))),
+                         exact_kl=float(np.sum(prior*np.log(prior/after),axis=1).mean()),
+                         clip_fraction=float(np.mean(abs(ratios-1)>.2)),ratio_min=float(ratios.min()),ratio_max=float(ratios.max()),
+                         actor_grad_norm=float(np.linalg.norm(actor)/len(batch)),critic_grad_norm=float(np.linalg.norm(critic)/len(batch))))
 
 
-def fit(data, method, seed, encoder):
+
+def fit(data, method, seed, encoder, observer=None):
     pi = Policy(method, seed, encoder)
     history = []
     for epoch in range(38):
+        samples = []
         batch = []
         rewards = []
         for _ in range(48):
@@ -97,7 +112,16 @@ def fit(data, method, seed, encoder):
             reward = terminal["success"] - 0.012 * terminal["peak_contact_depth_mm"]
             batch.extend(((first, reward), (second, reward)))
             rewards.append(reward)
-        pi.update(batch)
+            if observer is not None:
+                samples.append(dict(task=TASKS[t],placement=s,first=a,second=b,first_prob=first[3],second_prob=second[3],
+                                    first_route=first[1],second_route=second[1],left_N=prefix["left_N"],right_N=prefix["right_N"],
+                                    success=terminal["success"],depth_mm=terminal["peak_contact_depth_mm"],reward=reward))
+        if observer is None:
+            pi.update(batch)
+        else:
+            updates=[]
+            pi.update(batch,updates.append)
+            observer(epoch+1,samples,updates,pi)
         history.append(np.mean(rewards))
     return pi, history
 

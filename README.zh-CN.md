@@ -1,5 +1,7 @@
 # Aitachi MultiArm｜语言条件双臂操作
 
+[训练复核：逐次优化、独立摆位、失败原因与动作下发记录](results/audit_v2/README.md)
+
 [English](README.md) · [实验报告](report.html) · [复验记录](logs/tabletop-audit.json)
 
 本项目在 OpenArmX V10 运动链上验证两个问题：双臂能否根据图像和任务指令完成不同操作？接触之后，依据夹爪受力调整开度能否提升成功率？在三个 MuJoCo 任务的留出摆位上，视觉语言动作基线完成 **23/24** 次；夹持 PPO 与最强固定开度基线持平。
