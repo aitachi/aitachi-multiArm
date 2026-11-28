@@ -1,0 +1,114 @@
+[
+  {
+    "step": 512,
+    "reward": 0.08452633616333151,
+    "kl": 0.014837867126675612,
+    "update_epochs": 5,
+    "completed": 8
+  },
+  {
+    "step": 1024,
+    "reward": 0.02766466656321377,
+    "kl": 0.010843280981715483,
+    "update_epochs": 5,
+    "completed": 4
+  },
+  {
+    "step": 1536,
+    "reward": 0.04579476778157555,
+    "kl": 0.008916213063055864,
+    "update_epochs": 5,
+    "completed": 5
+  },
+  {
+    "step": 2048,
+    "reward": 0.08352657455153359,
+    "kl": 0.012277339062123237,
+    "update_epochs": 5,
+    "completed": 8
+  },
+  {
+    "step": 2560,
+    "reward": 0.08220338757368989,
+    "kl": 0.006942191419967461,
+    "update_epochs": 5,
+    "completed": 8
+  },
+  {
+    "step": 3072,
+    "reward": 0.08360076855688417,
+    "kl": 0.03028561450985011,
+    "update_epochs": 5,
+    "completed": 8
+  },
+  {
+    "step": 3584,
+    "reward": 0.07809279590225583,
+    "kl": 0.005393698284676006,
+    "update_epochs": 5,
+    "completed": 7
+  },
+  {
+    "step": 4096,
+    "reward": 0.08751555098254601,
+    "kl": 0.009168351945001528,
+    "update_epochs": 5,
+    "completed": 9
+  },
+  {
+    "step": 4608,
+    "reward": 0.0667923950802733,
+    "kl": 0.014971262287460398,
+    "update_epochs": 5,
+    "completed": 6
+  },
+  {
+    "step": 5120,
+    "reward": 0.05621596078904254,
+    "kl": 0.009672272214325452,
+    "update_epochs": 5,
+    "completed": 6
+  },
+  {
+    "step": 5632,
+    "reward": 0.017333063701769954,
+    "kl": 0.002643948732326144,
+    "update_epochs": 5,
+    "completed": 4
+  },
+  {
+    "step": 6144,
+    "reward": 0.023237331588612506,
+    "kl": 0.018065396919087463,
+    "update_epochs": 5,
+    "completed": 4
+  },
+  {
+    "step": 6656,
+    "reward": 0.05822559195387392,
+    "kl": 0.007548779935550338,
+    "update_epochs": 5,
+    "completed": 6
+  },
+  {
+    "step": 7168,
+    "reward": -0.005523044682826823,
+    "kl": 0.021998127347829223,
+    "update_epochs": 5,
+    "completed": 2
+  },
+  {
+    "step": 7680,
+    "reward": 0.04440153038254744,
+    "kl": 0.00785190289814254,
+    "update_epochs": 5,
+    "completed": 5
+  },
+  {
+    "step": 8192,
+    "reward": 0.06626811989198506,
+    "kl": 0.007123683375040058,
+    "update_epochs": 5,
+    "completed": 7
+  }
+]

@@ -1,0 +1,49 @@
+instruction,task,seed,disabled,success,localization_error_mm,final_error_mm,peak_contact_depth_mm,events
+拉开抽屉并把方块收好,drawer,910,none,1,0.308,0.76,4.44,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,911,none,1,0.273,0.85,4.45,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,912,none,1,-0.604,0.92,4.57,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,913,none,1,-0.705,0.75,4.45,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,914,none,1,-0.384,0.8,4.49,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,915,none,0,0.599,121.37,4.46,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,916,none,1,0.391,1.71,4.43,left_pinch lift pull right_pinch
+拉开抽屉并把方块收好,drawer,917,none,1,-0.17,0.68,4.44,left_pinch lift pull right_pinch
+遮蔽指令,drawer,910,none,0,0.308,124.82,1.71,
+遮蔽指令,drawer,911,none,0,0.273,125.14,0.86,
+遮蔽指令,drawer,912,none,0,-0.604,126.18,0.85,
+遮蔽指令,drawer,913,none,0,-0.705,126.06,1.68,
+遮蔽指令,drawer,914,none,0,-0.384,126.3,0.85,
+遮蔽指令,drawer,915,none,0,0.599,125.15,1.72,
+遮蔽指令,drawer,916,none,0,0.391,125.01,1.69,
+遮蔽指令,drawer,917,none,0,-0.17,124.9,1.69,
+左手把物块递给右手,handoff,910,none,1,1.312,20.05,6.77,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,911,none,1,1.403,18.39,8.53,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,912,none,1,0.04,20.06,7.24,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,913,none,1,1.042,23.22,6.85,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,914,none,1,0.701,18.31,6.77,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,915,none,1,1.546,15.35,8.68,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,916,none,1,1.406,15.34,8.59,left_pinch lift overlap receiver_alone right_pinch
+左手把物块递给右手,handoff,917,none,1,0.757,23.79,6.67,left_pinch lift overlap receiver_alone right_pinch
+遮蔽指令,handoff,910,none,0,1.312,260.54,7.27,
+遮蔽指令,handoff,911,none,0,1.403,260.16,7.29,
+遮蔽指令,handoff,912,none,0,0.04,260.07,7.4,
+遮蔽指令,handoff,913,none,0,1.042,260.56,7.28,
+遮蔽指令,handoff,914,none,0,0.701,259.72,7.34,
+遮蔽指令,handoff,915,none,0,1.546,259.81,7.25,
+遮蔽指令,handoff,916,none,0,1.406,259.77,7.26,
+遮蔽指令,handoff,917,none,0,0.757,260.34,7.3,
+双手把毛巾对折一次,fold,910,none,1,1.02,7.01,8.25,edge_lift two_tabs
+双手把毛巾对折一次,fold,911,none,1,0.977,7.05,8.17,edge_lift two_tabs
+双手把毛巾对折一次,fold,912,none,1,0.341,7.09,8.29,edge_lift two_tabs
+双手把毛巾对折一次,fold,913,none,1,0.693,7.02,8.19,edge_lift two_tabs
+双手把毛巾对折一次,fold,914,none,1,0.533,7.1,8.22,edge_lift two_tabs
+双手把毛巾对折一次,fold,915,none,1,1.167,7.02,8.15,edge_lift two_tabs
+双手把毛巾对折一次,fold,916,none,1,0.959,7.02,8.21,edge_lift two_tabs
+双手把毛巾对折一次,fold,917,none,1,0.292,7.01,8.18,edge_lift two_tabs
+遮蔽指令,fold,910,none,0,1.02,119.51,5.39,
+遮蔽指令,fold,911,none,0,0.977,119.5,5.38,
+遮蔽指令,fold,912,none,0,0.341,119.51,4.78,
+遮蔽指令,fold,913,none,0,0.693,119.5,5.32,
+遮蔽指令,fold,914,none,0,0.533,119.51,4.85,
+遮蔽指令,fold,915,none,0,1.167,119.51,4.5,
+遮蔽指令,fold,916,none,0,0.959,119.5,5.31,
+遮蔽指令,fold,917,none,0,0.292,119.51,5.32,

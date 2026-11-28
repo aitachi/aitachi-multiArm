@@ -1,0 +1,51 @@
+{
+  "unique_rows": {
+    "episodes.csv": 72,
+    "refined/episodes.csv": 27,
+    "language.csv": 48,
+    "compliance.csv": 56,
+    "grasp_rl/physics.csv": 378,
+    "grasp_rl/scores.csv": 288,
+    "calibration/physics.csv": 198,
+    "calibration/scores.csv": 384
+  },
+  "ros_roundtrips": 2800,
+  "fresh_checkpoint_rollouts": [
+    {
+      "task": "drawer",
+      "seed": 940,
+      "disabled": "none",
+      "success": 1,
+      "localization_error_mm": 0.0,
+      "final_error_mm": 0.78,
+      "peak_contact_depth_mm": 4.47,
+      "worst_pair": "right_link7 / block",
+      "worst_stage": "pull_lift",
+      "events": "left_pinch lift pull right_pinch"
+    },
+    {
+      "task": "handoff",
+      "seed": 940,
+      "disabled": "none",
+      "success": 1,
+      "localization_error_mm": 0.0,
+      "final_error_mm": 24.35,
+      "peak_contact_depth_mm": 6.74,
+      "worst_pair": "table / block",
+      "worst_stage": "place",
+      "events": "left_pinch lift overlap receiver_alone right_pinch"
+    },
+    {
+      "task": "fold",
+      "seed": 940,
+      "disabled": "none",
+      "success": 1,
+      "localization_error_mm": 0.0,
+      "final_error_mm": 7.03,
+      "peak_contact_depth_mm": 8.18,
+      "worst_pair": "openarmx_right_left_finger_pad / tab0",
+      "worst_stage": "lay",
+      "events": "edge_lift two_tabs"
+    }
+  ]
+}

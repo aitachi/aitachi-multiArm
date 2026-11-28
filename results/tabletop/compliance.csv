@@ -1,0 +1,57 @@
+profile,task,seed,disabled,success,localization_error_mm,final_error_mm,peak_contact_depth_mm,worst_pair,worst_stage,events
+standard,drawer,0,none,1,0.0,0.85,4.48,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,0,none,1,0.0,1.26,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,1,none,1,0.0,0.79,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,1,none,1,0.0,1.3,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,2,none,1,0.0,0.69,4.44,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,2,none,1,0.0,1.32,0.65,openarmx_right_right_finger_pad / block,over_tray,left_pinch lift pull right_pinch
+standard,drawer,3,none,1,0.0,0.6,4.43,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,3,none,1,0.0,1.34,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,4,none,1,0.0,0.93,4.55,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,4,none,1,0.0,1.33,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,5,none,1,0.0,0.75,4.48,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,5,none,1,0.0,1.12,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,6,none,1,0.0,0.81,4.47,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,6,none,1,0.0,1.3,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,drawer,7,none,1,0.0,0.84,4.48,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+stiff,drawer,7,none,1,0.0,1.27,0.64,right_link7 / block,pull_lift,left_pinch lift pull right_pinch
+standard,handoff,0,none,1,0.0,24.32,6.77,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,0,none,1,0.0,1.9,0.85,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,1,none,1,0.0,22.73,7.8,openarmx_right_left_finger_pad / block,clear,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,1,none,1,0.0,1.8,0.85,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,2,none,1,0.0,24.87,6.47,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,2,none,1,0.0,1.32,0.79,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,3,none,1,0.0,25.66,6.42,table / block,clear,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,3,none,1,0.0,1.4,0.72,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,4,none,1,0.0,20.1,7.22,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,4,none,1,0.0,1.67,0.85,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,5,none,1,0.0,24.46,6.76,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,5,none,1,0.0,1.67,0.79,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,6,none,1,0.0,24.32,6.77,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,6,none,1,0.0,1.83,0.85,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,handoff,7,none,1,0.0,24.4,6.76,table / block,place,left_pinch lift overlap receiver_alone right_pinch
+stiff,handoff,7,none,1,0.0,1.89,0.85,openarmx_left_left_finger_pad / block,exchange,left_pinch lift overlap receiver_alone right_pinch
+standard,fold,0,none,1,0.0,7.03,8.13,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,0,none,1,0.0,13.67,4.45,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,0,none,1,0.0,8.45,3.29,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,1,none,1,0.0,7.03,8.1,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,1,none,1,0.0,13.73,4.34,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,1,none,1,0.0,8.44,3.29,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,2,none,1,0.0,7.0,8.12,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,2,none,1,0.0,13.63,4.5,tab6 / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,2,none,1,0.0,8.4,3.26,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,3,none,1,0.0,6.98,8.04,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,3,none,1,0.0,13.54,4.36,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,3,none,1,0.0,8.44,3.27,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,4,none,1,0.0,7.09,8.15,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,4,none,1,0.0,13.62,4.29,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,4,none,1,0.0,8.48,3.31,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,5,none,1,0.0,7.06,8.03,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,5,none,1,0.0,13.63,4.39,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,5,none,1,0.0,8.44,3.31,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,6,none,1,0.0,7.02,8.15,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,6,none,1,0.0,13.87,4.47,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,6,none,1,0.0,8.44,3.26,tab6 / cloth,lay,edge_lift two_tabs
+standard,fold,7,none,1,0.0,7.04,7.97,openarmx_right_left_finger_pad / tab0,lay,edge_lift two_tabs
+stiff,fold,7,none,1,0.0,13.83,4.41,openarmx_left_left_finger_pad / cloth,pinch,edge_lift two_tabs
+raised_tabs,fold,7,none,1,0.0,8.41,3.29,tab6 / cloth,lay,edge_lift two_tabs

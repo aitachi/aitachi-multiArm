@@ -1,0 +1,72 @@
+{'task': 'drawer', 'seed': 0, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.85, 'peak_contact_depth_mm': 4.48, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 0, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 85.43, 'peak_contact_depth_mm': 7.92, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 0, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.06, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 1, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.79, 'peak_contact_depth_mm': 4.47, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 1, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 86.19, 'peak_contact_depth_mm': 7.91, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 1, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.05, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 2, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.69, 'peak_contact_depth_mm': 4.44, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 2, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 86.16, 'peak_contact_depth_mm': 7.9, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 2, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.06, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 3, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.6, 'peak_contact_depth_mm': 4.43, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 3, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 86.63, 'peak_contact_depth_mm': 7.89, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 3, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.05, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 4, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.93, 'peak_contact_depth_mm': 4.55, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 4, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 85.07, 'peak_contact_depth_mm': 7.93, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 4, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.06, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 5, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.75, 'peak_contact_depth_mm': 4.48, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 5, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 108.58, 'peak_contact_depth_mm': 7.91, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 5, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.06, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 6, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.81, 'peak_contact_depth_mm': 4.47, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 6, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 86.27, 'peak_contact_depth_mm': 7.91, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 6, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.05, 'events': 'left_pinch pull'}
+{'task': 'drawer', 'seed': 7, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 0.84, 'peak_contact_depth_mm': 4.48, 'events': 'left_pinch lift pull right_pinch'}
+{'task': 'drawer', 'seed': 7, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 85.44, 'peak_contact_depth_mm': 7.92, 'events': 'lift right_pinch'}
+{'task': 'drawer', 'seed': 7, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 121.86, 'peak_contact_depth_mm': 1.06, 'events': 'left_pinch pull'}
+{'task': 'handoff', 'seed': 0, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 24.32, 'peak_contact_depth_mm': 6.77, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 0, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 0, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.27, 'peak_contact_depth_mm': 5.91, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 1, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 22.73, 'peak_contact_depth_mm': 7.8, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 1, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 1, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.69, 'peak_contact_depth_mm': 5.93, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 2, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 24.87, 'peak_contact_depth_mm': 6.47, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 2, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 2, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.6, 'peak_contact_depth_mm': 6.01, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 3, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 25.66, 'peak_contact_depth_mm': 6.42, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 3, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 3, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 141.16, 'peak_contact_depth_mm': 6.08, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 4, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 20.1, 'peak_contact_depth_mm': 7.22, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 4, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 4, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.73, 'peak_contact_depth_mm': 5.92, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 5, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 24.46, 'peak_contact_depth_mm': 6.76, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 5, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 5, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.85, 'peak_contact_depth_mm': 5.94, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 6, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 24.32, 'peak_contact_depth_mm': 6.77, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 6, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 6, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.44, 'peak_contact_depth_mm': 5.92, 'events': 'left_pinch lift'}
+{'task': 'handoff', 'seed': 7, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 24.4, 'peak_contact_depth_mm': 6.76, 'events': 'left_pinch lift overlap receiver_alone right_pinch'}
+{'task': 'handoff', 'seed': 7, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 275.0, 'peak_contact_depth_mm': 0.7, 'events': ''}
+{'task': 'handoff', 'seed': 7, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 140.9, 'peak_contact_depth_mm': 5.92, 'events': 'left_pinch lift'}
+{'task': 'fold', 'seed': 0, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.03, 'peak_contact_depth_mm': 8.13, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 0, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.77, 'peak_contact_depth_mm': 7.94, 'events': ''}
+{'task': 'fold', 'seed': 0, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.74, 'peak_contact_depth_mm': 7.7, 'events': ''}
+{'task': 'fold', 'seed': 1, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.03, 'peak_contact_depth_mm': 8.1, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 1, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.77, 'peak_contact_depth_mm': 7.93, 'events': ''}
+{'task': 'fold', 'seed': 1, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.5, 'peak_contact_depth_mm': 7.9, 'events': ''}
+{'task': 'fold', 'seed': 2, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.0, 'peak_contact_depth_mm': 8.12, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 2, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.81, 'peak_contact_depth_mm': 7.88, 'events': ''}
+{'task': 'fold', 'seed': 2, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.59, 'peak_contact_depth_mm': 7.72, 'events': ''}
+{'task': 'fold', 'seed': 3, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 6.98, 'peak_contact_depth_mm': 8.04, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 3, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.77, 'peak_contact_depth_mm': 7.8, 'events': ''}
+{'task': 'fold', 'seed': 3, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 28.62, 'peak_contact_depth_mm': 7.78, 'events': ''}
+{'task': 'fold', 'seed': 4, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.09, 'peak_contact_depth_mm': 8.15, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 4, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 72.6, 'peak_contact_depth_mm': 7.96, 'events': ''}
+{'task': 'fold', 'seed': 4, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.47, 'peak_contact_depth_mm': 7.74, 'events': ''}
+{'task': 'fold', 'seed': 5, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.06, 'peak_contact_depth_mm': 8.03, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 5, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.81, 'peak_contact_depth_mm': 7.81, 'events': ''}
+{'task': 'fold', 'seed': 5, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.46, 'peak_contact_depth_mm': 7.67, 'events': ''}
+{'task': 'fold', 'seed': 6, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.02, 'peak_contact_depth_mm': 8.15, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 6, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.79, 'peak_contact_depth_mm': 7.9, 'events': ''}
+{'task': 'fold', 'seed': 6, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.96, 'peak_contact_depth_mm': 7.75, 'events': ''}
+{'task': 'fold', 'seed': 7, 'disabled': 'none', 'success': 1, 'localization_error_mm': 0.0, 'final_error_mm': 7.04, 'peak_contact_depth_mm': 7.97, 'events': 'edge_lift two_tabs'}
+{'task': 'fold', 'seed': 7, 'disabled': 'left', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 69.78, 'peak_contact_depth_mm': 7.93, 'events': ''}
+{'task': 'fold', 'seed': 7, 'disabled': 'right', 'success': 0, 'localization_error_mm': 0.0, 'final_error_mm': 29.76, 'peak_contact_depth_mm': 7.71, 'events': ''}
