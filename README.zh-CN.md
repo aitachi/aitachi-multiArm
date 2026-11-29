@@ -24,6 +24,14 @@
 
 本项目在 OpenArmX V10 运动链上验证两个问题：双臂能否根据图像和任务指令完成不同操作？接触之后，依据夹爪受力调整开度能否提升成功率？在三个 MuJoCo 任务的留出摆位上，视觉语言动作基线完成 **23/24** 次；夹持 PPO 与最强固定开度基线持平。
 
+## 云端复验 · 新增 30,000 回合
+
+每格从 100 个留出摆位扩至 1,000 个新摆位。正常定位下，PPO 收纳、交接、对折分别通过 **976、965、1000** 次，原批次分别为 **95、95、100** 次。注入 20 mm 偏差后，新增批次通过 **0、450、0** 次，原批次为 **0、47、0** 次。固定紧握与 PPO 在新增 6,000 个配对条件中逐一同成同败。新旧批次的种子和重训权重均有变化。跨主机原生引擎开环回放重用了原布局，RoboTwin **0/32**，RoboDojo 指令和零目标对照分别 **0/16**。
+
+[HTML](results/cloud30k/comparison.html) · [30-cell comparison](results/cloud30k/comparison.csv) · [Episodes](results/cloud30k/episodes.csv) · [Optimizer log](results/cloud30k/refit/optimizer.csv) · [RoboTwin](results/cloud30k/twin-actuated.csv) · [RoboDojo](results/cloud30k/dojo-actuated.csv) · [Control](results/cloud30k/dojo-home.csv)
+
+![Actor loss and critic MSE](results/cloud30k/cloud-loss.svg)
+
 ## 3,000 回合留出评测与跨平台回放
 
 每格使用同一批 100 个留出摆位（种子 11000–11099）。抽屉收纳、悬空交接、方巾对折分别测试两种定位条件和五种策略，共 3,000 条 MuJoCo 3.3.7 记录。各策略共享摆位，可逐种子比较。摆位沿单轴小范围变化，测试覆盖的物体和工位有限。下文原有的 8 摆位实验保留作为早期基线。

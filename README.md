@@ -26,6 +26,14 @@ The three supplied 15-second clips illustrate the intended workcell motions. Eac
 
 Two seven-joint arms learn where to move from a task instruction and an overhead image. A separate reinforcement learning experiment asks a narrower question: once a path is available, does adapting the gripper opening to contact force improve task completion? Across three simulated tasks, the language-conditioned controller completed **23/24** held-out trials. Contact-conditioned PPO matched the strongest fixed-grip baseline.
 
+## Cloud replication · 30,000 additional episodes
+
+Each cell uses 1,000 new placements versus 100 in the pilot. Nominal PPO drawer / handoff / fold scores were **976 / 965 / 1000** versus **95 / 95 / 100**. With 20 mm bias they were **0 / 450 / 0** versus **0 / 47 / 0**. Fixed firm grip and PPO agreed on all 6,000 paired cloud outcomes. New seeds and refitted weights both changed. Native open-loop replay reproduced **0/32** on RoboTwin and **0/16** on each RoboDojo condition using the original layouts.
+
+[HTML](results/cloud30k/comparison.html) · [30-cell comparison](results/cloud30k/comparison.csv) · [Episodes](results/cloud30k/episodes.csv) · [Optimizer log](results/cloud30k/refit/optimizer.csv) · [RoboTwin](results/cloud30k/twin-actuated.csv) · [RoboDojo](results/cloud30k/dojo-actuated.csv) · [Control](results/cloud30k/dojo-home.csv)
+
+![Actor loss and critic MSE](results/cloud30k/cloud-loss.svg)
+
 ## 3,000 held-out MuJoCo episodes and native-engine transfer tests
 
 Each cell uses the same 100 held-out placements (seeds 11000–11099). Three tasks, two localization conditions and five policy settings yield 3,000 episode records. Placements vary along one axis. The original eight-placement study appears below for historical comparison.
