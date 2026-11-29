@@ -1,5 +1,7 @@
 # Aitachi MultiArm｜语言条件双臂操作
 
+[研发状态与工位验收：独立初态、阈值敏感性和企业案例](results/acceptance-audit/README.md)
+
 [训练复核：逐次优化、独立摆位、失败原因与动作下发记录](results/audit_v2/README.md)
 
 [English](README.md) · [实验报告](report.html) · [复验记录](logs/tabletop-audit.json)

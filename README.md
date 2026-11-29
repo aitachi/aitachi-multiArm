@@ -1,5 +1,7 @@
 # Aitachi MultiArm
 
+[Simulation acceptance audit, tolerance sensitivity and industrial use cases](results/acceptance-audit/README.md)
+
 [Training audit: per-update metrics, held-out outcomes and physical traces](results/audit_v2/README.md)
 
 **Language-conditioned bimanual manipulation with OpenArmX V10, MuJoCo and ROS 2 Humble**
