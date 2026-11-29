@@ -1,0 +1,28 @@
+results/heldout/dojo-actuated.csv: OK
+results/heldout/dojo-home.csv: OK
+results/heldout/episodes.csv: OK
+results/heldout/handoff-controls.npz: OK
+results/heldout/handoff-stages.csv: OK
+results/heldout/parcel.csv: OK
+results/heldout/ppo-training.svg: OK
+results/heldout/refit/epochs.csv: OK
+results/heldout/refit/optimizer.csv: OK
+results/heldout/refit/pca_token-17.npz: OK
+results/heldout/refit/pca_token-29.npz: OK
+results/heldout/refit/pca_token-43.npz: OK
+results/heldout/refit/ppo-17.npz: OK
+results/heldout/refit/ppo-29.npz: OK
+results/heldout/refit/ppo-43.npz: OK
+results/heldout/refit/routed_token-17.npz: OK
+results/heldout/refit/routed_token-29.npz: OK
+results/heldout/refit/routed_token-43.npz: OK
+results/heldout/refit/sampled-episodes.jsonl.gz: OK
+results/heldout/refit/vla-32.npz: OK
+results/heldout/summary.csv: OK
+results/heldout/transfer-components.csv: OK
+results/heldout/twin-actuated.csv: OK
+MuJoCo rows 3000 groups 30 paired firm/PPO disagreements 0
+RoboTwin 0 / 32 positive lift 0
+dojo-actuated.csv 0 / 16
+dojo-home.csv 0 / 16
+Optimizer updates 1368

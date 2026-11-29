@@ -1,0 +1,41 @@
+{
+  "base_commit": "06724e3",
+  "mujoco": "3.3.7",
+  "evaluation_seed_range": [
+    11000,
+    11099
+  ],
+  "episodes": 3000,
+  "paired_firm_ppo_disagreements": 0,
+  "parcel": 400,
+  "native_open_loop": {
+    "RoboTwin": 32,
+    "RoboDojo": 16,
+    "RoboDojo_home": 16
+  },
+  "sha256": {
+    "results/heldout/dojo-actuated.csv": "c521bfe6bfddd2b0ac9fff24c700dd324df3c467e9dea53d893cd713349e6e2c",
+    "results/heldout/dojo-home.csv": "fbcc07722bd022d3bf700c342b943e3fb7fa666c56c436767246a91daa0cdd99",
+    "results/heldout/episodes.csv": "1f9af32ca05ac699e4ef0122760a4e997e8e3199d51bbae6cce2eddc4666b797",
+    "results/heldout/handoff-controls.npz": "460ecdb1d13c8040f2f7e15dcec1fad57aa4fcfe09b893553ab75496ad94f780",
+    "results/heldout/handoff-stages.csv": "12001f1b7762a77e9b6a027d3ed79cd8690958edd111bcee03ae7d1673cf8375",
+    "results/heldout/parcel.csv": "3a53bc27619f627ede82cb954050d8248544387260b1b1ec360254706ccada59",
+    "results/heldout/ppo-training.svg": "a1c45dc7886d8415ef9adf8023eed2eba30fdf327a33175a60fe28ccd9a4a971",
+    "results/heldout/refit/epochs.csv": "727596322f03ba3950eb6ec41cf1aaadbf8f64205516597724ccf999cb0eb62c",
+    "results/heldout/refit/optimizer.csv": "a5f15d671f41b77c51041d9a29b342e431afd9b1228bfea7319cde316a24619b",
+    "results/heldout/refit/pca_token-17.npz": "e9a135938f157f61f00e57c7924ffe127ff8e17860efd8023e8b4229caacf4cf",
+    "results/heldout/refit/pca_token-29.npz": "728736b50b54e3df4565317d0bac5c2a1dc9547989a7ca3e417eb13f9dce8c64",
+    "results/heldout/refit/pca_token-43.npz": "32405566f1b2d20c45b4629db3df6f3152a0a9d4d4ef25447d876816910b94fb",
+    "results/heldout/refit/ppo-17.npz": "931b4a8aedf11873be6343e8df31f7193495b83506e37420893d1d39b55f4b7a",
+    "results/heldout/refit/ppo-29.npz": "2c5b6e6665f99793bb6587f9a78df71c07889ce5002d9c2f2250c2f252a9f7f9",
+    "results/heldout/refit/ppo-43.npz": "6d7c1bc41b28f6e6736c4fa515cf5aab0ffe1b253b9c877c57e7fadfa3c098f8",
+    "results/heldout/refit/routed_token-17.npz": "8b3be5bae9e7b80f8a5fdb0f914c7e5616d6e55dd6aefda659f842d304646e0a",
+    "results/heldout/refit/routed_token-29.npz": "e31cfded4661ead9fa38b6316149d6f2edd2b210d99b44f903754f8f162936bd",
+    "results/heldout/refit/routed_token-43.npz": "4043cf4864b39bd02ed1f988c1d6ab6f31baa55d60cc6183bffd02ef389b6d99",
+    "results/heldout/refit/sampled-episodes.jsonl.gz": "43e294f074e74733e343860477f62b404787a7a14d71269a7e86f9d8d5ed780d",
+    "results/heldout/refit/vla-32.npz": "5f8bf9459c8ba4bb6562e55ecc15eb5630fc2a24b127b48a830b5aa9ead2a199",
+    "results/heldout/summary.csv": "27465ff29dad83cdb0d7d82b21e1d12968900679d7f25153f7317ba08416ac9d",
+    "results/heldout/transfer-components.csv": "08197a70ea1b53cb5ef74cd81e23d3146d2ab669c45c4a4afdb7034a1ba3a655",
+    "results/heldout/twin-actuated.csv": "23944a34413594aeae007b40910e2e68a85820737f38c554e7d164c1ecdae52f"
+  }
+}

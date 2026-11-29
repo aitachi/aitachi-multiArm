@@ -1,0 +1,62 @@
+{
+  "physics_sha256": "e1d428e5d20a3ea11c36bd5235db9839b04213aaf00b8a1bd1b35494b9d35f48",
+  "max_parameter_differences": {
+    "pca_token-17.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "pca_token-29.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "pca_token-43.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "ppo-17.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "ppo-29.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "ppo-43.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "routed_token-17.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "routed_token-29.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "routed_token-43.npz": {
+      "actor": 0.0,
+      "critic": 0.0,
+      "center": 0.0,
+      "axes": 0.0
+    },
+    "vla-32.npz": {
+      "weights": 0.0
+    }
+  }
+}
