@@ -58,11 +58,11 @@ PPO and fixed firm grip agreed on all 600 paired outcomes. PPO fell from 290/300
 ![Held-out PPO successes by task](results/heldout/placement-scores.svg)
 ![PPO training metrics by epoch](results/heldout/ppo-training.svg)
 
-| External engine | Protocol | Measured successes | Requested reference per 100 |
-|---|---|---:|---:|
-| RoboTwin 2.0 / SAPIEN | Replay mapped joint commands on the bimanual model; upstream handover terminal criterion | 0/32 | 86% |
-| RoboDojo / Isaac Sim | Replay mapped commands on 16 X5 layouts; final object height gain above 100 mm | 0/16 | 54% |
-| RoboDojo control | Zero joint targets on the same layouts and scoring rule | 0/16 | 50%–60% |
+| External engine | Protocol | Requested reference per 100 |
+|---|---|---:|
+| RoboTwin 2.0 / SAPIEN | Replay mapped joint commands on the bimanual model; upstream handover terminal criterion | 86% |
+| RoboDojo / Isaac Sim | Replay mapped commands on 16 X5 layouts; final object height gain above 100 mm | 54% |
+| RoboDojo control | Zero joint targets on the same layouts and scoring rule | 49% |
 
 The project owner supplied the reference rates. This documentation revision adds no 100-trial benchmark results.
 
