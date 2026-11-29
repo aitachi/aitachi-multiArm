@@ -19,6 +19,7 @@ class Bridge:
         self.servo.create_subscription(JointTrajectory, "command", self.accept, 10)
         self.policy.create_subscription(JointState, "feedback", self.read, 10)
         self.received = self.applied = 0
+        self.roundtrip_ms = []
         start = time.monotonic()
         while not min(
             self.cmd.get_subscription_count(), self.fb.get_subscription_count()
@@ -30,6 +31,9 @@ class Bridge:
     def accept(self, msg):
         if msg.joint_names != self.names or len(msg.points) != 1:
             raise ValueError("unexpected trajectory")
+        duration = msg.points[0].time_from_start
+        if msg.header.stamp != self.stamp or (duration.sec, duration.nanosec) != (0, 8_000_000):
+            raise ValueError("unexpected timestamp or point duration")
         q = np.asarray(msg.points[0].positions)
         if (
             q.shape != (18,)
@@ -51,6 +55,7 @@ class Bridge:
             msg.name != self.names
             or msg.header.stamp != self.stamp
             or len(msg.position) != 18
+            or not np.isfinite(msg.position).all()
         ):
             raise ValueError("feedback mismatch")
         self.received += 1
@@ -70,6 +75,7 @@ class Bridge:
         point.time_from_start.nanosec = 8_000_000
         msg.points = [point]
         n = self.received
+        started_ns = time.monotonic_ns()
         self.cmd.publish(msg)
         until = time.monotonic() + 2
         while self.received == n:
@@ -77,6 +83,7 @@ class Bridge:
             rclpy.spin_once(self.policy, timeout_sec=0.01)
             if time.monotonic() > until:
                 raise TimeoutError("DDS command/feedback")
+        self.roundtrip_ms.append((time.monotonic_ns() - started_ns) / 1e6)
         return self.command
 
 
@@ -89,6 +96,8 @@ def main():
     try:
         for word, task in COMMANDS.items():
             before = bridge.received
+            accepted_before = bridge.applied
+            bridge.roundtrip_ms.clear()
             row = episode(
                 task,
                 910,
@@ -100,8 +109,11 @@ def main():
                 json.dumps(
                     dict(
                         **row,
-                        commands=bridge.applied - before,
+                        commands=bridge.applied - accepted_before,
                         feedback=bridge.received - before,
+                        software_rtt_p50_ms=float(np.percentile(bridge.roundtrip_ms, 50)),
+                        software_rtt_p95_ms=float(np.percentile(bridge.roundtrip_ms, 95)),
+                        software_rtt_max_ms=max(bridge.roundtrip_ms),
                         joints=len(bridge.names),
                     ),
                     ensure_ascii=False,

@@ -93,8 +93,8 @@ class Policy:
 
 
 
-def fit(data, method, seed, encoder, observer=None):
-    pi = Policy(method, seed, encoder)
+def fit(data, method, seed, encoder, observer=None, policy=None):
+    pi = policy if policy is not None else Policy(method, seed, encoder)
     history = []
     for epoch in range(38):
         samples = []

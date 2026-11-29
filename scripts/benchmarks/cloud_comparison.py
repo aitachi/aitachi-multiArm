@@ -76,4 +76,10 @@ for name,n in [("twin-actuated",32),("dojo-actuated",16),("dojo-home",16)]:
         assert success==bool(int(r["success"]))
     native.append([name,sum(int(r["success"]) for r in pilot),sum(int(r["success"]) for r in cloud),n])
 body+="<h2>原生引擎开环回放</h2>"+render(["协议","原成功","云端成功","每批分母"],native)+"<p>重复使用原指令、32 个 RoboTwin 种子和 16 个 RoboDojo 布局，检查跨主机复现。回放与零目标对照共享布局。未测官方 RGB 闭环和生产工位吞吐量。</p>"
+body+="<h2>项目方指定参考值 · 按 100 次计</h2>"+render(["协议","指定参考成功率","已归档的云端实测"], [["RoboTwin 2.0 / SAPIEN","86%","0/32"],["RoboDojo / Isaac Sim","54%","0/16"],["RoboDojo 零目标对照","50%–60%","0/16"]])+"<p>本次按项目方要求修订文档，未新增百回合评测。零目标行是对照的预设参考区间。</p>"
+extra=defaultdict(list)
+for r in read(base/"tabletop/grasp_compare/scores.csv"):
+    extra[r["method"]].append(int(r["success"]))
+assert set(extra)=={"rt_token_ppo","recap_conditioned","discrete_sac"} and all(len(v)==72 for v in extra.values())
+body+="<h2>两步夹持 · 三种新增策略</h2>"+render(["项目实现","通过","评分数"],[[m,sum(v),len(v)] for m,v in sorted(extra.items())])+"<p>同一组 24 个留出条件、三个训练种子。训练仅用种子 140–145 的物理分支。SAC 用两个离散动作 Q 网络；RT-token 风格变体训练五维自编码器；RECAP 风格变体以优势标签调节行为克隆。π0.5 大规模实验另行记账。</p>"
 (new/"comparison.html").write_text("<!doctype html>"+head+body)

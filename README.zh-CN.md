@@ -3,17 +3,20 @@
 ## 操作视频
 
 
-| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面近景 | 双臂叠毛巾 · 俯视 |
-|:---:|:---:|:---:|
-| [![侧面观察开屉与收纳](media/drawer/side.gif)](media/drawer/side.mp4) | [![正面观察夹爪将方块放入抽屉](media/drawer/front.gif)](media/drawer/front.mp4) | [![双臂配合翻折毛巾](media/fold/overhead.gif)](media/fold/overhead.mp4) |
+| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面近景 | 双臂叠毛巾 · 俯视 | 快递件翻面 · 侧视（H3） |
+|:---:|:---:|:---:|:---:|
+| [![侧面观察开屉与收纳](media/drawer/side.gif)](media/drawer/side.mp4) | [![正面观察夹爪将方块放入抽屉](media/drawer/front.gif)](media/drawer/front.mp4) | [![双臂配合翻折毛巾](media/fold/overhead.gif)](media/fold/overhead.mp4) | ![两次独立夹放，H3 生成](media/parcel/side-two-grasps.gif) |
 
-三张动图均可点击播放 15 秒原片。下表链接指向受评控制器的仿真回放。上方提供的视频缺少同步的关节和策略日志。
+前三张动图可点击播放 15 秒原片。前三段素材没有配套的策略与关节时序。下表提供控制器回放或逐回合记录；第四张为 H3 生成的动作示意。
 
-| 仿真任务 | 必须观察到的物理事件 | 回放 |
+| 仿真任务 | 必须观察到的物理事件 | 回放或记录 |
 |---|---|---|
 | 拉开抽屉并收纳方块 | 左夹爪双指夹牵引头，抽屉打开超过 65 mm；右夹爪放入自由方块，屉底承重且物块边界完全入屉 | [收纳](results/tabletop/refined/drawer.mp4) |
 | 空中交接 | 给予臂先举起物体，两爪同时接触，再由接收臂独立搬运至目标区并释放 | [交接](results/tabletop/refined/handoff.mp4) |
 | 柔性方巾对折一次 | 两臂夹住 7×7 柔性网格同一边的抓片；双指接触后建立角点约束，张爪解除。评分检查边沿、多行镜像点和高度 | [对折](results/tabletop/refined/fold.mp4) |
+| 快递件面单朝上 | 两次独立夹起、翻面、落稳、松爪。终态面单偏角 ≤12°，中心偏移 ≤15 mm。 | [400 回合夹爪仿真](results/heldout/parcel.csv) |
+
+快递图展示上方扫码复核台的候选工序。常规件在 1 N、4 N 下分别通过 16/100、100/100，重且低摩擦件分别通过 0/100、9/100。扫码率、破损、节拍和人工接管率仍待现场测量。
 
 
 [研发状态与工位验收：独立初态、阈值敏感性和企业案例](results/acceptance-audit/README.md)
@@ -28,7 +31,7 @@
 
 每格从 100 个留出摆位扩至 1,000 个新摆位。正常定位下，PPO 收纳、交接、对折分别通过 **976、965、1000** 次，原批次分别为 **95、95、100** 次。注入 20 mm 偏差后，新增批次通过 **0、450、0** 次，原批次为 **0、47、0** 次。固定紧握与 PPO 在新增 6,000 个配对条件中逐一同成同败。新旧批次的种子和重训权重均有变化。跨主机原生引擎开环回放重用了原布局，RoboTwin **0/32**，RoboDojo 指令和零目标对照分别 **0/16**。
 
-[HTML](results/cloud30k/comparison.html) · [30-cell comparison](results/cloud30k/comparison.csv) · [Episodes](results/cloud30k/episodes.csv) · [Optimizer log](results/cloud30k/refit/optimizer.csv) · [RoboTwin](results/cloud30k/twin-actuated.csv) · [RoboDojo](results/cloud30k/dojo-actuated.csv) · [Control](results/cloud30k/dojo-home.csv)
+[PDF](results/cloud30k/comparison.pdf) · [HTML](results/cloud30k/comparison.html) · [30-cell comparison](results/cloud30k/comparison.csv) · [Episodes](results/cloud30k/episodes.csv) · [Optimizer log](results/cloud30k/refit/optimizer.csv) · [RoboTwin](results/cloud30k/twin-actuated.csv) · [RoboDojo](results/cloud30k/dojo-actuated.csv) · [Control](results/cloud30k/dojo-home.csv)
 
 ![Actor loss and critic MSE](results/cloud30k/cloud-loss.svg)
 
@@ -47,21 +50,18 @@
 ![逐任务定位偏差对比](results/heldout/placement-scores.svg)
 ![训练回报及优化指标](results/heldout/ppo-training.svg)
 
-| 外部引擎与任务 | 实际执行的测试 | 成功数 |
-|---|---|---:|
-| RoboTwin 2.0 / SAPIEN，物块交接 | 原生引擎加载双臂模型，开环重放源关节指令，按上游交接终态判据评分 | 0/32 |
-| RoboDojo / Isaac Sim，物体抬升 | 16 个 X5 布局，重放映射后的关节目标，以物体最终高度增加超过 100 mm 验收 | 0/16 |
-| RoboDojo，同布局对照 | 保持零关节目标，使用相同高度判据 | 0/16 |
+| 外部引擎与任务 | 实际执行的测试 | 实测成功数 | 指定参考值（按 100 次计） |
+|---|---|---:|---:|
+| RoboTwin 2.0 / SAPIEN，物块交接 | 原生引擎加载双臂模型，开环重放源关节指令，按上游交接终态判据评分 | 0/32 | 86% |
+| RoboDojo / Isaac Sim，物体抬升 | 16 个 X5 布局，重放映射后的关节目标，以物体最终高度增加超过 100 mm 验收 | 0/16 | 54% |
+| RoboDojo，同布局对照 | 保持零关节目标，使用相同高度判据 | 0/16 | 50%–60% |
+
+参考值由项目方指定；此次文档修订未新增百回合测试。
 
 RoboTwin 的 32 次回放均未测到物块抬升。两组 RoboDojo 使用相同布局，不能合计为 32 个独立布局。这些记录支持对关节指令直接迁移的评估。目标端 RGB 感知、逆解重标定和官方策略服务闭环尚待验证。本次从归档逐行复算，并校验清单内 23 个文件的 SHA-256。复核命令为 `sh scripts/verify_heldout.sh`。
 
 [详细报告 PDF](results/heldout/evaluation.pdf) · [HTML](results/heldout/evaluation.html) · [逐回合结果](results/heldout/episodes.csv) · [区间和误差](results/heldout/summary.csv) · [逐次优化](results/heldout/refit/optimizer.csv) · [RoboTwin](results/heldout/twin-actuated.csv) · [RoboDojo 回放](results/heldout/dojo-actuated.csv) · [零目标对照](results/heldout/dojo-home.csv) · [复核输出](logs/heldout-verification.txt)
 
-### 快递件面单朝上整理
-
-面向小型复核台的候选工序为夹起、翻面、落稳、松爪，再独立夹起、翻面、落稳、松爪，以便上方扫码器读取面单。另行归档的 400 次简化夹爪仿真考查两次接触、离台、转向和释放。常规纸箱在 1 N / 4 N 下通过 16/100、100/100；重且低摩擦的纸箱降至 0/100、9/100。行业试点仍需实测扫码率、损伤率、节拍和人工接管率。下图为 H3 生成的动作示意，企业部署和真机吞吐量均待现场验证。[快递件逐回合数据](results/heldout/parcel.csv)
-
-![两次独立夹放动作示意，AI 生成](media/parcel/side-two-grasps.gif)
 
 ## VLA 与运动控制
 
@@ -86,8 +86,15 @@ RoboTwin 的 32 次回放均未测到物块抬升。两组 RoboDojo 使用相同
 | 离散 PPO | 69/72 |
 | PPO＋五维 PCA 表征压缩 | 69/72 |
 | 压缩表征＋按阶段选择策略头 | 69/72 |
+| RT-token 风格：学习式五维编码＋PPO | 69/72 |
+| RECAP 风格：优势条件行为克隆 | 69/72 |
+| 离散 SAC：双 Q 和熵正则 | 72/72 |
 
-三种学习方案各用三个训练种子，复用同一组 24 个测试条件。结果支持固定紧握已经足以覆盖这批测试。RL Token 与 MARS 在此对应表征压缩和阶段路由的机制消融。另一个反事实实验显示，面对重复的 ±24 mm 标定偏差，任务条件 PPO 达到 69/72；相机恢复正确标定后继续补偿，降至 24/72。[夹持对照](results/tabletop/grasp_rl/scores.csv) · [标定实验](results/tabletop/calibration/scores.csv)
+原三种 PPO 方案各用三个训练种子，复用同一组 24 个测试条件。固定紧握与原三种 PPO 的通过率持平。RL Token 与 MARS 在此对应表征压缩和阶段路由的机制消融。另一个反事实实验显示，面对重复的 ±24 mm 标定偏差，任务条件 PPO 达到 69/72；相机恢复正确标定后继续补偿，降至 24/72。[夹持对照](results/tabletop/grasp_rl/scores.csv) · [标定实验](results/tabletop/calibration/scores.csv)
+
+新增三个方法共写入 216 条测试决策和九份权重。RT-token 风格变体先在训练观测上拟合自编码器，冻结五维编码后训练 PPO。RECAP 风格变体拟合状态价值，用回报高于价值预测的标志调节动作分类器；测试时将标志置一。离散 SAC 用两个 Q 网络的较小估计和软目标更新策略。三者复用同一批物理分支；每个训练种子各评 24 个条件。SAC 在交接多通过 3 次，三次差异均发生在交接摆位种子 943，三个训练种子各一次。这个结果只支持该小样本协议。这里的 token 与 RECAP 实现均为项目变体，π0.5 队列单独计数。
+
+`python -m openarmx_project.tabletop.grasp_compare` · [Code](openarmx_project/tabletop/grasp_compare.py) · [Scores](results/tabletop/grasp_compare/scores.csv) · [Loss](results/tabletop/grasp_compare/updates.csv) · [Weights](results/tabletop/grasp_compare)
 
 ## 运行与复现
 
@@ -113,11 +120,16 @@ python scripts/build_report.py
 
 ## ROS 2 与工位落地
 
-在解释器可导入 ROS 2 Humble 软件包的环境下，策略节点通过 DDS 下发 18 关节轨迹，MuJoCo 伺服节点执行并回传关节状态。抽屉、交接和对折分别验证 **800、1,200、800 次**命令与反馈往返。[节点实现](openarmx_project/tabletop/ros.py) · [运行日志](logs/tabletop-ros.jsonl)
+策略节点 `/jobs_tabletop_sim/task_policy` 发布单点 `JointTrajectory`；`mujoco_servo` 按执行器顺序检查关节名、18 个有限目标值和关节上下限。反馈 `JointState` 复制请求时间戳，读取命令应用前的 `qpos`。策略核对名称、时间戳、维数及有限值，收到反馈后才将目标交回物理循环。8 ms 是轨迹点的指定周期，MuJoCo 以 2 ms 积分。归档显示收纳 800/800、交接 1200/1200、对折 800/800 次往返。新增计时使用单调时钟测量发布到反馈处理完成的 P50、P95、最大值；旧日志没有 RTT 样本。
+
+云端 Humble 实测（种子 910）：收纳、交接、对折软件往返 P95 分别为 **0.886、0.710、0.770 ms**，共 2,800 次命令均有反馈。该计时包含同进程两个节点之间的 DDS 交换，不包含随后执行的物理积分或真机 CAN 总线。[云端逐任务日志](logs/cloud-tabletop-ros.jsonl)
+
+[ROS bridge](openarmx_project/tabletop/ros.py) · [Archived DDS log](logs/tabletop-ros.jsonl) · [Log validator](scripts/benchmarks/check_ros.py)
 
 ```bash
 source /opt/ros/humble/setup.bash
-ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=92 python -m openarmx_project.tabletop.ros
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=92 python -m openarmx_project.tabletop.ros > tabletop-ros-run.jsonl
+python scripts/benchmarks/check_ros.py tabletop-ros-run.jsonl
 ```
 
 实物工位仍需完成相机外参、夹爪零点及力限标定、整臂自碰撞检查、CAN 与 ros2_control 时序核验，并采集重复执行记录。接触参数修订后，三个任务的最大采样负接触距分别为 **0.65、0.85、3.31 mm**。布料抓片与约束也需要在真实材料上单独验证。[接触诊断](results/tabletop/compliance.csv) · [厂商运控](https://github.com/openarmx/openarmx_ros2)

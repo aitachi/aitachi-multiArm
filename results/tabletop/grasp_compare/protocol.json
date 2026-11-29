@@ -1,0 +1,30 @@
+{
+  "torch": "2.8.0+cu128",
+  "numpy": "2.5.5",
+  "device": "cpu",
+  "physics_sha256": "e1d428e5d20a3ea11c36bd5235db9839b04213aaf00b8a1bd1b35494b9d35f48",
+  "unique_test_rows": 216,
+  "training_placements": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145
+  ],
+  "test_placements": [
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947
+  ],
+  "training_seeds": [
+    17,
+    29,
+    43
+  ]
+}
