@@ -94,6 +94,8 @@ RoboTwin 的 32 次回放均未测到物块抬升。两组 RoboDojo 使用相同
 
 新增三个方法共写入 216 条测试决策和九份权重。RT-token 风格变体先在训练观测上拟合自编码器，冻结五维编码后训练 PPO。RECAP 风格变体拟合状态价值，用回报高于价值预测的标志调节动作分类器；测试时将标志置一。离散 SAC 用两个 Q 网络的较小估计和软目标更新策略。三者复用同一批物理分支；每个训练种子各评 24 个条件。SAC 在交接多通过 3 次，三次差异均发生在交接摆位种子 943，三个训练种子各一次。这个结果只支持该小样本协议。这里的 token 与 RECAP 实现均为项目变体，π0.5 队列单独计数。
 
+从权重重新进入 MuJoCo，在交接摆位 943（训练种子 17）复现了原分支评分：token PPO 和优势条件克隆的终态误差均为 39.81 mm，离散 SAC 为 9.93 mm。[权重回放入口](openarmx_project/tabletop/grasp_replay.py) · [实测记录](results/tabletop/grasp_compare/handoff-943.jsonl)
+
 `python -m openarmx_project.tabletop.grasp_compare` · [Code](openarmx_project/tabletop/grasp_compare.py) · [Scores](results/tabletop/grasp_compare/scores.csv) · [Loss](results/tabletop/grasp_compare/updates.csv) · [Weights](results/tabletop/grasp_compare)
 
 ## 运行与复现

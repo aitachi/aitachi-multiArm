@@ -96,6 +96,8 @@ Each learned method uses three training seeds evaluated on the same 24 cases. Fi
 
 The three additions contribute 216 held-out decisions and nine checkpoints. The RT-token-style ablation fits an autoencoder on training observations, freezes its five-dimensional code and trains PPO. The RECAP-style baseline fits a state value, labels actions by positive return advantage and conditions cloning on that label; evaluation requests the positive branch. Discrete SAC uses twin critics, entropy regularization and soft target updates. All methods use the same physical branches. SAC adds three handoff successes across three training seeds evaluated on the same 24 cases; all three differences occur on placement seed 943. The token and RECAP methods are project variants. The π0.5 queue is tracked separately.
 
+Fresh MuJoCo replay at handoff placement 943 (training seed 17) reproduced the branch scores. Terminal errors were 39.81 mm for token PPO and conditioned cloning, and 9.93 mm for discrete SAC. [Checkpoint replay](openarmx_project/tabletop/grasp_replay.py) · [Replay measurements](results/tabletop/grasp_compare/handoff-943.jsonl)
+
 `python -m openarmx_project.tabletop.grasp_compare` · [Code](openarmx_project/tabletop/grasp_compare.py) · [Scores](results/tabletop/grasp_compare/scores.csv) · [Loss](results/tabletop/grasp_compare/updates.csv) · [Weights](results/tabletop/grasp_compare)
 
 ## Run a checkpoint
