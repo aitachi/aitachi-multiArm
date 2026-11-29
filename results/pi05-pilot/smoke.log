@@ -1,0 +1,15 @@
+WARNING:lerobot.configs.policies:Device 'mps' is not available. Switching to 'cuda'.
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: /data/rebot_lerobot/models/pi05_base
+✓ Loaded state dict from model.safetensors
+WARNING:root:Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING:root:Vision embedding key might need handling: paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+Remapped 812 state dict keys
+All keys loaded successfully!
+/root/autodl-tmp/bimanual-migration/code/budget3600/cloud_job.py:98: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  print(name, 'forward/backward/step ok', float(loss), float(norm), torch.cuda.max_memory_allocated())
+drawer forward/backward/step ok 0.006492260843515396 0.35660380125045776 20348751872
+fold forward/backward/step ok 0.0275359395891428 0.7065109014511108 20353239552

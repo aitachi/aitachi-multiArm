@@ -1,0 +1,10 @@
+{"phase": "train", "episode": 1, "seed": 10000, "success": 0.0, "events": [], "peak_mm": 10.629874183584878, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16817997312}
+{"phase": "train", "episode": 2, "seed": 10001, "success": 0.0, "events": [], "peak_mm": 3.57862773908914, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818139136}
+{"phase": "train", "episode": 3, "seed": 10002, "success": 0.0, "events": [], "peak_mm": 3.1087269973947005, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818139136}
+{"phase": "train", "episode": 4, "seed": 10003, "success": 0.0, "events": [], "peak_mm": 1.0860642260916118, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818139136}
+{"phase": "train", "episode": 5, "seed": 10004, "success": 0.0, "events": ["left_pinch", "lift", "pull", "right_pinch"], "peak_mm": 5.17279879303404, "steps": 190, "intervened_chunks": 26, "autonomous": false, "gpu_peak_bytes": 16818139136}
+{"phase": "train", "episode": 6, "seed": 10005, "success": 0.0, "events": [], "peak_mm": 0.7018254053635766, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818147328}
+{"phase": "train", "episode": 7, "seed": 10006, "success": 0.0, "events": [], "peak_mm": 9.1895790121583, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818147328}
+{"phase": "train", "episode": 8, "seed": 10007, "success": 0.0, "events": [], "peak_mm": 0.7018254053635766, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818147328}
+{"phase": "train", "episode": 9, "seed": 10008, "success": 0.0, "events": [], "peak_mm": 3.6405916588726304, "steps": 190, "intervened_chunks": 0, "autonomous": true, "gpu_peak_bytes": 16818147328}
+{"phase": "train", "episode": 10, "seed": 10009, "success": 0.0, "events": ["left_pinch", "lift", "pull", "right_pinch"], "peak_mm": 11.968032560570206, "steps": 190, "intervened_chunks": 26, "autonomous": false, "gpu_peak_bytes": 16818147328}

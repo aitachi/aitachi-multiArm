@@ -29,6 +29,12 @@ The parcel animation illustrates a proposed overhead scanning station. At 1 N an
 
 Two seven-joint arms learn where to move from a task instruction and an overhead image. A separate reinforcement learning experiment asks a narrower question: once a path is available, does adapting the gripper opening to contact force improve task completion? Across three simulated tasks, the language-conditioned controller completed **23/24** held-out trials. Contact-conditioned PPO matched the strongest fixed-grip baseline.
 
+## π0.5 pilot training · first optimizer update
+
+At 07:15:17 Beijing time on 30 November 2026, the remote pilot had recorded 10 training episodes, 54 policy optimizer steps and 256 value updates for RECAP on drawer storage (training seed 11). Both drawer and fold passed forward, backward and optimizer-step checks. Episode 1 ran 190 steps without intervention and failed. None of the first ten training episodes completed the task. The first policy loss was **0.01393103** (gradient norm **0.559780**). The separate value loss started at **0.00061914**. Validation and test counts were both zero at capture. These early training observations do not establish held-out performance.
+
+[Timestamped pilot report and loss curve (PDF)](results/pi05-pilot/report.pdf) · [Training episodes](results/pi05-pilot/episodes.jsonl) · [Policy updates](results/pi05-pilot/updates.jsonl) · [Value updates](results/pi05-pilot/value.jsonl) · [Smoke checks](results/pi05-pilot/smoke.log) · [File digests](results/pi05-pilot/SHA256SUMS)
+
 ## Cloud replication · 30,000 additional episodes
 
 Each cell uses 1,000 new placements versus 100 in the pilot. Nominal PPO drawer / handoff / fold scores were **976 / 965 / 1000** versus **95 / 95 / 100**. With 20 mm bias they were **0 / 450 / 0** versus **0 / 47 / 0**. Fixed firm grip and PPO agreed on all 6,000 paired cloud outcomes. New seeds and refitted weights both changed. Native open-loop replay reproduced **0/32** on RoboTwin and **0/16** on each RoboDojo condition using the original layouts.
