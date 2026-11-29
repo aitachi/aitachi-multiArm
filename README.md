@@ -29,6 +29,20 @@ The parcel animation illustrates a proposed overhead scanning station. At 1 N an
 
 Two seven-joint arms learn where to move from a task instruction and an overhead image. A separate reinforcement learning experiment asks a narrower question: once a path is available, does adapting the gripper opening to contact force improve task completion? Across three simulated tasks, the language-conditioned controller completed **23/24** held-out trials. Contact-conditioned PPO matched the strongest fixed-grip baseline.
 
+## Experimental comparisons
+
+![PPO task completion in pilot and replication under nominal localization and 20 mm bias](results/figures/ppo-replication.svg)
+
+**Figure 1 · Replication by task.** Points show observed completion rates. Lines show 95% Wilson intervals for each rate (100 pilot or 1,000 replication placements per cell). Under a 20 mm localization bias, cloud PPO completed 450/1,000 handoffs and 0/1,000 trials for each of drawer storage and folding. Both seeds and refitted weights changed between cohorts. [Counts by condition](results/cloud30k/comparison.csv)
+
+![First grip, first turn, both turns and terminal acceptance at two grip limits](results/figures/parcel-stages.svg)
+
+**Figure 2 · Parcel handling by stage.** Each bar counts placements meeting the indicated criterion out of 100. Both grip limits registered first contact on all placements. With heavy, slippery parcels, only 9/100 trials at 4 N reached final acceptance, compared with 100/100 under nominal conditions. The two force settings use matched placements within each condition. [Episode records](results/heldout/parcel.csv)
+
+![Matched 3D scatter plots of parcel mass, friction and initial offset at 1 N and 4 N](results/figures/parcel-conditions-3d.svg)
+
+**Figure 3 · Sampled operating conditions.** Each panel plots the same 200 simulated conditions by parcel mass, friction coefficient and initial offset. Circles denote success and crosses denote failure. The two clusters come from the nominal and heavy/slippery sampling regimes. Mass and friction vary together across regimes, which limits inference about either variable alone. [Reproduce the figures](scripts/plot_readme_comparisons.py)
+
 ## π0.5 pilot training · first optimizer update
 
 At 07:15:17 Beijing time on 30 November 2026, the remote pilot had recorded 10 training episodes, 54 policy optimizer steps and 256 value updates for RECAP on drawer storage (training seed 11). Both drawer and fold passed forward, backward and optimizer-step checks. Episode 1 ran 190 steps without intervention and failed. None of the first ten training episodes completed the task. The first policy loss was **0.01393103** (gradient norm **0.559780**). The separate value loss started at **0.00061914**. Validation and test counts were both zero at capture. These early training observations do not establish held-out performance.
