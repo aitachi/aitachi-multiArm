@@ -1,5 +1,21 @@
 # Aitachi MultiArm｜语言条件双臂操作
 
+## 操作视频
+
+
+| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面近景 | 双臂叠毛巾 · 俯视 |
+|:---:|:---:|:---:|
+| [![侧面观察开屉与收纳](media/drawer/side.gif)](media/drawer/side.mp4) | [![正面观察夹爪将方块放入抽屉](media/drawer/front.gif)](media/drawer/front.mp4) | [![双臂配合翻折毛巾](media/fold/overhead.gif)](media/fold/overhead.mp4) |
+
+三张动图均可点击播放 15 秒原片。下表链接指向受评控制器的仿真回放。上方提供的视频缺少同步的关节和策略日志。
+
+| 仿真任务 | 必须观察到的物理事件 | 回放 |
+|---|---|---|
+| 拉开抽屉并收纳方块 | 左夹爪双指夹牵引头，抽屉打开超过 65 mm；右夹爪放入自由方块，屉底承重且物块边界完全入屉 | [收纳](results/tabletop/refined/drawer.mp4) |
+| 空中交接 | 给予臂先举起物体，两爪同时接触，再由接收臂独立搬运至目标区并释放 | [交接](results/tabletop/refined/handoff.mp4) |
+| 柔性方巾对折一次 | 两臂夹住 7×7 柔性网格同一边的抓片；双指接触后建立角点约束，张爪解除。评分检查边沿、多行镜像点和高度 | [对折](results/tabletop/refined/fold.mp4) |
+
+
 [研发状态与工位验收：独立初态、阈值敏感性和企业案例](results/acceptance-audit/README.md)
 
 [训练复核：逐次优化、独立摆位、失败原因与动作下发记录](results/audit_v2/README.md)
@@ -38,20 +54,6 @@ RoboTwin 的 32 次回放均未测到物块抬升。两组 RoboDojo 使用相同
 面向小型复核台的候选工序为夹起、翻面、落稳、松爪，再独立夹起、翻面、落稳、松爪，以便上方扫码器读取面单。另行归档的 400 次简化夹爪仿真考查两次接触、离台、转向和释放。常规纸箱在 1 N / 4 N 下通过 16/100、100/100；重且低摩擦的纸箱降至 0/100、9/100。行业试点仍需实测扫码率、损伤率、节拍和人工接管率。下图为 H3 生成的动作示意，企业部署和真机吞吐量均待现场验证。[快递件逐回合数据](results/heldout/parcel.csv)
 
 ![两次独立夹放动作示意，AI 生成](media/parcel/side-two-grasps.gif)
-
-## 操作视频
-
-点击 GIF 可打开对应的 15 秒原始 MP4。用户提供的三段视频展示任务动作。与评测日志对应的 MuJoCo 回放单独列在任务表中；所提供的视频没有配套的策略输出或关节时序日志。
-
-| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面近景 | 双臂叠毛巾 · 俯视 |
-|:---:|:---:|:---:|
-| [![侧面观察开屉与收纳](media/drawer/side.gif)](media/drawer/side.mp4) | [![正面观察夹爪将方块放入抽屉](media/drawer/front.gif)](media/drawer/front.mp4) | [![双臂配合翻折毛巾](media/fold/overhead.gif)](media/fold/overhead.mp4) |
-
-| 仿真任务 | 必须观察到的物理事件 | 回放 |
-|---|---|---|
-| 拉开抽屉并收纳方块 | 左夹爪双指夹牵引头，抽屉打开超过 65 mm；右夹爪放入自由方块，屉底承重且物块边界完全入屉 | [收纳](results/tabletop/refined/drawer.mp4) |
-| 空中交接 | 给予臂先举起物体，两爪同时接触，再由接收臂独立搬运至目标区并释放 | [交接](results/tabletop/refined/handoff.mp4) |
-| 柔性方巾对折一次 | 两臂夹住 7×7 柔性网格同一边的抓片；双指接触后建立角点约束，张爪解除。评分检查边沿、多行镜像点和高度 | [对折](results/tabletop/refined/fold.mp4) |
 
 ## VLA 与运动控制
 
