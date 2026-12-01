@@ -1,5 +1,38 @@
 # Aitachi MultiArm｜语言条件双臂操作
 
+## 同一场景内的交接与入屉
+
+左手把一个自由方块递给右手，随后打开抽屉；右手把刚接到的同一方块放入托盘。全程使用同一个 MuJoCo 模型和物体。下图取自种子 910 的实际仿真快照，依次为接收手抓空、重新夹持、拉开抽屉和释放后撤。
+
+![种子 910 的四个仿真状态](media/harness/workcell.png)
+
+**执行流程。** 受控指令解析产生物体、给出手、接收手和目的地。相机颜色质心估计方块位置，已有笛卡尔 VLA 预测交接目标，阻尼逆运动学生成关节目标，OpenArmX V10 的左右位置控制话题送达 MuJoCo。接收探测后读取两侧指垫接触，只有两手均夹住方块才允许给出手释放。接收手抓空且左手仍持物时，恢复工具按方块的仿真位姿重新对准。入屉阶段使用抽屉和方块实测状态生成目标。验收检查轨道拉开超过 65 mm、托盘支撑、旋转后方块的投影完全位于盘内、速度低于阈值和接收手释放。
+
+![交接、探测、恢复、入屉的矢量流程图](media/harness/workflow.svg)
+
+**知识图谱。** 下面是代码中的实体和关系。SQLite 保存运行、尝试和验收后的修复经验；阶段快照还保存 MuJoCo 积分状态、逆运动学状态与关节目标。运行 ID 文件锁防止同一任务重复执行，仿真执行期间释放数据库写锁。重启按阶段顺序读取快照，跳过已完成的物理步。非有限模型输出停止当前调用；通信中断可续跑，物理验收失败则在新的快照目录重建场景。systemd watchdog 监测监督进程自身。
+
+![运行、技能、物体、接触、模型、经验和快照的关系图](media/harness/knowledge.svg)
+
+按下方 ROS 2 章节下载固定版控制器 YAML 后，在仓库根目录运行。移除 `--inject-receiver-miss` 即可执行正常回合。相同数据库中换一个运行 ID 可复用已验收的修复经验。普通技能序列仍分别初始化场景，连续世界目前支持这里的交接入屉组合。
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=97 MUJOCO_GL=egl
+python -m openarmx_project.harness '左手把方块递给右手，再把它放进抽屉' \
+  --run-id transfer-demo --memory workcell.sqlite \
+  --controller-yaml /tmp/openarmx-v10.yaml --seed 910 --inject-receiver-miss
+```
+
+| 验证 | 实测结果 |
+|---|---|
+| 连续任务 | 种子 910–912，各跑正常、抓空修复、读取经验三种条件；9/9 通过，发送及反馈各 13,200 次 |
+| 原有任务回归 | 抽屉、交接、对折各 3 个种子；9/9 通过，反馈 8,400 次 |
+| 单元、物理故障与恢复 | 49 项通过。包括轨道卡死、释放时滑脱、NaN、指代不清、同运行互斥，以及三个阶段中断后的恢复 |
+| 监督进程停滞 | 临时用户服务中向监督进程发送 SIGSTOP；watchdog 触发重启，数据库记录 interrupted → accepted |
+
+[Continuous episodes](logs/workcell-episodes.jsonl) · [Regression](logs/workcell-regression.jsonl) · [Tests](logs/workcell-tests.txt) · [Watchdog](logs/workcell-watchdog.json) · [Watchdog test runner](scripts/check_harness_watchdog.py)
+
 ## 操作视频
 
 
@@ -172,7 +205,7 @@ ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=97 MUJOCO_GL=egl python -m openarmx_project.t
 
 路由器识别三个技能名（`drawer`、`handoff`、`fold`）及登记的中英文短语，将“先抽屉收纳，然后双臂交接，再折毛巾”解析成有序计划。登记短语直接匹配；其他子句按字符二元组检索示例，最高分过低或与第二类分差过小时，在执行前拒识。SQLite 按运行 ID 保存原始指令、种子、计划和已验收的观测。每步循环从 memory 取回 context，生成包含历史、下一技能和策略指令的结构化 prompt，再由仿真工具调用已有策略和 V10 ROS 桥。只有任务通过且指令、反馈计数一致时才写入完成检查点。
 
-每个技能使用独立的 MuJoCo 场景。重启后从首个未完成技能开始；中途退出的技能会从该回合起点重跑。多个仿真实例并行时请分别设置 ROS_DOMAIN_ID。在仓库根目录按上节下载控制器 YAML 后，可运行以下命令。
+三个单任务基准技能分别使用独立的 MuJoCo 场景。重启后从首个未完成技能开始；中途退出的技能会从该回合起点重跑。多个仿真实例并行时请分别设置 ROS_DOMAIN_ID。在仓库根目录按上节下载控制器 YAML 后，可运行以下命令。
 
 ```bash
 source /opt/ros/humble/setup.bash

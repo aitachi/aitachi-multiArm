@@ -1,3 +1,6 @@
+import fcntl
+import hashlib
+from pathlib import Path
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -5,8 +8,20 @@ from contextlib import contextmanager
 
 class Memory:
     def __init__(self, path):
+        self.path = Path(path).resolve()
         self.db = sqlite3.connect(path, timeout=60)
+        self.db.execute("CREATE TABLE IF NOT EXISTS repairs (task TEXT,fault TEXT,action TEXT,sample TEXT)")
         self.db.execute("CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, context TEXT NOT NULL)")
+
+    @contextmanager
+    def run_lock(self, run_id):
+        suffix = hashlib.sha256(run_id.encode()).hexdigest()
+        with Path(str(self.path) + "." + suffix + ".lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError("This run is already active") from exc
+            yield
 
     @contextmanager
     def checkpoint(self, run_id):

@@ -22,6 +22,8 @@ def monitor(command, request, timeout, stall):
             buffer = b""
             result = None
             while True:
+                from .health import notify
+                notify("WATCHDOG=1")
                 now = time.monotonic()
                 if now - start >= timeout:
                     raise TimeoutError("total execution deadline")
@@ -76,7 +78,13 @@ class Supervisor:
                 self.db.execute("INSERT INTO attempts VALUES (?,?,?,'running','',?,NULL)",
                                 (*key, number, time.time()))
             try:
-                row = monitor(self.command, request, self.timeout, self.stall)
+                attempt_request = dict(request)
+                # Resume transport interruptions; invalidate snapshots of a failed physical outcome.
+                if "stage_directory" in request:
+                    epoch = self.db.execute("""SELECT COUNT(*) FROM attempts
+                        WHERE run=? AND step=? AND status IN ('task_failed','worker_error','tracking_deviation','grasp_lost','drawer_blocked')""", key).fetchone()[0]
+                    attempt_request["stage_directory"] += f".epoch{epoch}"
+                row = monitor(self.command, attempt_request, self.timeout, self.stall)
                 from .loop import accepted
                 if not accepted(request, row):
                     raise RuntimeError("task acceptance failed: " + json.dumps(row))
@@ -88,8 +96,8 @@ class Supervisor:
             with self.db:
                 self.db.execute("UPDATE attempts SET status=?,detail=?,ended=? WHERE run=? AND step=? AND number=?",
                                 (status, detail, time.time(), *key, number))
-            if status == "configuration":
-                raise RuntimeError(f"Configuration requires correction: {detail}")
+            if status in ("configuration", "model_output"):
+                raise RuntimeError(f"Worker input or configuration requires correction: {detail}")
             if status == "accepted":
                 return row
         raise RuntimeError(f"Attempt budget exhausted for step {key[1]}: {last_error}")

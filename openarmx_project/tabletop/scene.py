@@ -129,7 +129,7 @@ def build(task, offset):
                 friction=[1.5, 0.03, 0.001],
             )
         return spec.compile()
-    if task == "drawer":
+    if task in ("drawer", "handoff_store"):
         drawer = add(world, "body", name="drawer", pos=f"{x + 0.09} 0 .227")
         add(
             drawer,
@@ -160,7 +160,7 @@ def build(task, offset):
         tray("handle", "-.088 .070 .018", ".017 .009 .009")
         loc = (x, -0.16, 0.228)
         size = ".014 .012 .016"
-    else:
+    if task != "drawer":
         loc = (x, 0.135, 0.228)
         size = ".051 .014 .016"
     obj = add(world, "body", name="payload", pos=" ".join(map(str, loc)))

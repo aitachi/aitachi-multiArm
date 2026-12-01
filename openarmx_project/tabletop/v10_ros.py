@@ -36,6 +36,7 @@ class ForwardPositionBridge:
         self.pending = {}
         self.feedback = None
         self.count = 0
+        self.sent = self.received_states = 0
         for side in groups:
             topic = f"{side}_forward_position_controller/commands"
             self.publishers[side] = policy.create_publisher(Float64MultiArray, topic, 10)
@@ -62,6 +63,7 @@ class ForwardPositionBridge:
 
     def read_state(self, msg):
         self.feedback = msg
+        self.received_states += 1
 
     def __call__(self, model, data, command):
         ids = model.actuator_trnid[:, 0]
@@ -72,6 +74,7 @@ class ForwardPositionBridge:
             if targets[joints[-1]] != targets[f"openarmx_{side}_finger_joint2"]:
                 raise ValueError("V10 requires a symmetric gripper target")
             self.publishers[side].publish(Float64MultiArray(data=[targets[j] for j in joints]))
+        self.sent += 1
         self.wait(lambda: len(self.pending) == 2)
         decoded = {}
         for side, values in self.pending.items():

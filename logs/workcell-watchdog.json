@@ -1,0 +1,1 @@
+{"injected_signal": "SIGSTOP", "watchdog_test_seconds": 2, "initial_launch": true, "automatic_restart": true, "completed_reactivation_no_replay": true, "attempts": ["interrupted", "accepted"]}

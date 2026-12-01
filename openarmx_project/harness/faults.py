@@ -9,6 +9,8 @@ def classify(detail):
         ("stalled", ("no inference or dds progress",)),
         ("transport", ("dds", "joint state feedback", "position command")),
         ("tracking_deviation", ("sustained arm tracking deviation",)),
+        ("grasp_lost", ("lost payload", "simultaneous contacts", "controlled payload")),
+        ("drawer_blocked", ("drawer opening",)),
         ("task_failed", ("task acceptance failed",)),
         ("model_output", ("nonfinite", "invalid action")),
         ("crashed", ("worker exited", "broken pipe")),

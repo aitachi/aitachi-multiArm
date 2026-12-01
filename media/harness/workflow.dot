@@ -1,0 +1,7 @@
+digraph workflow {
+graph [rankdir=TB,bgcolor="#F8FAFC",pad=.35,nodesep=.4,ranksep=.4];
+node [shape=box,style="rounded,filled",color="#457A83",fillcolor="#E5F4F3",fontname="DejaVu Sans",fontsize=13,margin=".18,.1"];
+edge [color="#426371",fontname="DejaVu Sans",fontsize=11];
+request [label="Instruction + run ID"]; route [label="Resolve object, source, destination"]; probe [label="Probe receiving gripper"]; repair [label="Hold with left hand\nMeasure payload and regrasp"]; gate [label="Both hands in contact?",shape=diamond]; transfer [label="Release giver; verify receiver holds payload"]; drawer [label="Open drawer > 65 mm; lower same payload"]; accept [label="Check support, footprint, velocity and release"]; save [label="Commit result and verified repair",fillcolor="#C6E5D2"];
+request -> route -> probe -> gate; gate -> transfer [label="yes"]; gate -> repair [label="no, giver holds"]; repair -> transfer [label="recheck both contacts"]; transfer -> drawer -> accept -> save;
+}

@@ -47,7 +47,16 @@ def main():
                 return result
 
         tool = SimulationTool(Transport(), "results/tabletop/cartesian_bc.npz")
-        emit(result=tool(request))
+        if request["skill"] == "handoff_store":
+            from .workcell import run
+            result = run(request["seed"], tool.weights, Transport(), request.get("receiver_miss", False),
+                         directory=request.get("stage_directory"), experience=request.get("repair_memory"))
+        else:
+            result = tool(request)
+        result.update(paired_commands=bridge.sent, feedback=bridge.received_states)
+        if request["skill"] == "handoff_store":
+            result["restored_complete"] = all(r["restored"] for r in result["trace"])
+        emit(result=result)
 
 
 if __name__ == "__main__":

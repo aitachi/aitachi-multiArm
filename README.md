@@ -1,5 +1,38 @@
 # Aitachi MultiArm
 
+## Handoff and storage in one scene
+
+The left arm transfers one free payload to the right arm and opens the drawer. The right arm places the same payload in the tray. These four frames come from seed 910: missed grip, recovered grip, drawer opening and final release.
+
+![Four recorded MuJoCo states from the receiver-miss trial](media/harness/workcell.png)
+
+**Execution algorithm.** Controlled instructions resolve the payload, giver, receiver and destination. An overhead color centroid feeds the existing Cartesian VLA for transfer waypoints. Damped IK and the two OpenArmX position topics drive the MuJoCo servos. Both hands must contact the block before the giver releases it. When the receiver misses and the giver retains the object, the recovery tool measures the simulated block pose and realigns the receiver. Storage targets use measured tray and payload poses. Acceptance checks rail travel above 65 mm, tray-floor support, the entire rotated footprint, settled velocity and receiver release.
+
+![Contact-gated control flow and local recovery](media/harness/workflow.svg)
+
+**Knowledge graph.** The diagram maps implemented entities and relationships. SQLite stores runs, attempts and repairs from accepted episodes. Stage snapshots preserve MuJoCo integration state, IK state and joint targets. A per-run file lock excludes duplicate execution; database write transactions end before simulation begins. Resume restores completed stages without issuing their commands again. Nonfinite predictions stop the invocation. Transport interruptions can reuse snapshots; failed physical acceptance starts a fresh scene. A systemd watchdog monitors the supervisor itself.
+
+![Run, skill, object, contact, model, repair and snapshot relationships](media/harness/knowledge.svg)
+
+Download the pinned YAML in the ROS 2 section below and run from the repository root. Omit `--inject-receiver-miss` for nominal operation. A new run ID in the same database can retrieve a verified repair. The continuous world currently supports this handoff-to-drawer composition; ordinary skill sequences still initialize separate scenes.
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=97 MUJOCO_GL=egl
+python -m openarmx_project.harness '左手把方块递给右手，再把它放进抽屉' \
+  --run-id transfer-demo --memory workcell.sqlite \
+  --controller-yaml /tmp/openarmx-v10.yaml --seed 910 --inject-receiver-miss
+```
+
+| Verification | Observed result |
+|---|---|
+| Continuous task | Nominal, forced miss and experience recall at seeds 910–912; 9/9 accepted, 13,200 paired sends and 13,200 state callbacks |
+| Original tasks | Three tasks at three seeds; 9/9 accepted and 8,400 feedback samples |
+| Automated tests | 49 passed, including a jammed rail, slipping receiver, NaN, ambiguous references, duplicate-run exclusion and three restart boundaries |
+| Supervisor stall | SIGSTOP in a temporary user service triggered a watchdog restart; attempts progressed from interrupted to accepted |
+
+[Continuous episodes](logs/workcell-episodes.jsonl) · [Regression](logs/workcell-regression.jsonl) · [Tests](logs/workcell-tests.txt) · [Watchdog](logs/workcell-watchdog.json) · [Watchdog test runner](scripts/check_harness_watchdog.py)
+
 ## Task gallery
 
 
@@ -174,7 +207,7 @@ All three tasks passed on seed 910, with 800 / 1,200 / 800 paired commands and m
 
 The rule-based router accepts the three skill names (`drawer`, `handoff`, `fold`), their registered English/Chinese phrases and ordered sequences such as “fold the towel then hand off the block”. Registered aliases match directly. Other clauses use character-bigram similarity against indexed examples; low scores or an insufficient lead over the runner-up reject the plan. SQLite stores the original prompt, seed, plan and accepted observations by run ID. Before each call, the loop retrieves that context and builds a structured request with the completed history, next skill and learned policy instruction. The simulation tool executes that skill through the V10 ROS bridge. Task acceptance and matching feedback counts gate the next checkpoint.
 
-Each skill starts a fresh MuJoCo scene. Resume continues at the first unfinished skill; an interrupted skill runs again from its initial scene. Use a separate ROS domain for concurrent simulators. From the repo root, download the pinned controller YAML above, then run:
+The three single-task benchmark skills each start a fresh MuJoCo scene. Resume continues at the first unfinished skill; an interrupted skill runs again from its initial scene. Use a separate ROS domain for concurrent simulators. From the repo root, download the pinned controller YAML above, then run:
 
 ```bash
 source /opt/ros/humble/setup.bash

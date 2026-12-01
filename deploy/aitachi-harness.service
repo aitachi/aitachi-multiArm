@@ -4,7 +4,9 @@ StartLimitIntervalSec=300
 StartLimitBurst=3
 
 [Service]
-Type=oneshot
+Type=notify
+WatchdogSec=120s
+TimeoutAbortSec=5s
 EnvironmentFile=%h/.config/aitachi-harness.env
 ExecStart=/bin/bash -c 'cd "$$HARNESS_REPO" && source /opt/ros/humble/setup.bash && exec "$$HARNESS_PYTHON" -m openarmx_project.harness "$$HARNESS_INSTRUCTION" --run-id "$$HARNESS_RUN_ID" --memory "$$HARNESS_MEMORY" --controller-yaml "$$HARNESS_CONFIG"'
 Restart=on-abnormal

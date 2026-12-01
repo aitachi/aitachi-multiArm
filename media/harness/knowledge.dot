@@ -1,0 +1,7 @@
+digraph knowledge {
+graph [rankdir=LR,bgcolor="#F8FAFC",pad=.35,ranksep=.55,nodesep=.35];
+node [shape=box,style="rounded,filled",fillcolor="#EAF0FA",color="#526B91",fontname="DejaVu Sans",fontsize=13];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526B91"];
+run [label="Run"]; recipe [label="Handoff + storage"]; payload [label="One free payload"]; stage [label="Stage"]; contact [label="Contact and pose"]; snapshot [label="Physics snapshot"]; repair [label="Verified repair"]; policy [label="Cartesian VLA"]; ctl [label="V10 ROS / MuJoCo"];
+run -> recipe [label="selects"]; recipe -> payload [label="tracks"]; recipe -> stage [label="orders"]; stage -> policy [label="handoff target"]; policy -> ctl [label="IK"]; ctl -> contact [label="measures"]; contact -> payload [label="identifies holder"]; contact -> stage [label="gates release"]; stage -> snapshot [label="persists"]; repair -> stage [label="aligns next probe"]; run -> repair [label="remembers on success"];
+}
