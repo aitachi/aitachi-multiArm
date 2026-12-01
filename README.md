@@ -24,6 +24,12 @@ The left arm transfers one free payload to the right arm and opens the drawer. T
 
 ![Run, skill, object, contact, model, repair and snapshot relationships](media/harness/knowledge.svg)
 
+**Routing and state.** The router resolves supported handoff-to-drawer phrases and object references before matching individual clauses against skill aliases or the retrieval corpus. Retrieval requires a Jaccard score of at least 0.16 and a lead of at least 0.04 over other classes. Run ID, step and attempt number identify each execution attempt. A realignment enters repair memory only after both hands establish contact and the full task passes. A later run can use that repair to adjust its first receiving pose and must still verify contact.
+
+**Failure recovery.** Transport interruptions and timeouts preserve the stage snapshots for a retry within the attempt budget. Payload loss, a blocked drawer, sustained tracking deviation or failed terminal acceptance start a fresh scene. Invalid configuration or nonfinite model actions stop execution for correction. Acceptance also checks task identity, seed and feedback counts.
+
+![Supervisor decisions for resume, reset and terminal failures](media/harness/recovery.svg)
+
 Download the pinned YAML in the ROS 2 section below and run from the repository root. Omit `--inject-receiver-miss` for nominal operation. A new run ID in the same database can retrieve a verified repair. The continuous world currently supports this handoff-to-drawer composition; ordinary skill sequences still initialize separate scenes.
 
 ```bash

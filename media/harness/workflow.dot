@@ -1,7 +1,37 @@
-digraph workflow {
-graph [rankdir=TB,bgcolor="#F8FAFC",pad=.35,nodesep=.4,ranksep=.4];
-node [shape=box,style="rounded,filled",color="#457A83",fillcolor="#E5F4F3",fontname="DejaVu Sans",fontsize=13,margin=".18,.1"];
-edge [color="#426371",fontname="DejaVu Sans",fontsize=11];
-request [label="Instruction + run ID"]; route [label="Resolve object, source, destination"]; probe [label="Probe receiving gripper"]; repair [label="Hold with left hand\nMeasure payload and regrasp"]; gate [label="Both hands in contact?",shape=diamond]; transfer [label="Release giver; verify receiver holds payload"]; drawer [label="Open drawer > 65 mm; lower same payload"]; accept [label="Check support, footprint, velocity and release"]; save [label="Commit result and verified repair",fillcolor="#C6E5D2"];
-request -> route -> probe -> gate; gate -> transfer [label="yes"]; gate -> repair [label="no, giver holds"]; repair -> transfer [label="recheck both contacts"]; transfer -> drawer -> accept -> save;
+digraph G {
+ graph [rankdir=TB, bgcolor="#ffffff", pad=0.28, nodesep=0.30, ranksep=0.42, fontname="DejaVu Sans", fontsize=17, labelloc=t, fontcolor="#122b40"];
+ node [shape=box, style="rounded,filled", color="#7893a3", fillcolor="#eff5f8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+ edge [color="#506980", fontcolor="#354e63", arrowsize=0.68, fontname="DejaVu Sans", fontsize=10];
+ label="Execution decisions  /  Continuous handoff and storage";
+
+ route [label="Resolve instruction and object reference"];
+ ordinary [label="Drawer / handoff / fold\nIndependent skill scenes"];
+ clarify [label="Stop for clarification",fillcolor="#ffecdc"];
+ probe [label="Predict transfer waypoints\nProbe receiver contact"];
+ grip [shape=diamond,label="Both hands hold?"];
+ repair [label="Read block pose\nRealign and pinch once"];
+ fail [label="Report physical failure\nto supervisor",fillcolor="#ffecdc"];
+ release [label="Release giver\nVerify receiver retains block"];
+ rail [shape=diamond,label="Receiver holds and\nrail travel > 65 mm?"];
+ lower [label="Lower over tray\nCheck support or controlled grasp"];
+ final [label="Release and retract\nCheck tray contact, rotated footprint,\nvelocity norm < 0.1 and receiver open"];
+ ok [label="Accept step after feedback check",fillcolor="#d7f1e4"];
+ route -> ordinary [label="single skills"];
+ route -> clarify [label="ambiguous / low confidence"];
+ route -> probe [label="handoff_store"];
+ probe -> grip;
+ grip -> repair [label="left only"];
+ repair -> release [label="both contacts"];
+ repair -> fail [label="contact check fails"];
+ grip -> fail [label="giver lost"];
+ grip -> release [label="yes"];
+ release -> rail [label="carry and pull"];
+ release -> fail [label="slip"];
+ rail -> fail [label="no"];
+ rail -> lower [label="yes"];
+ lower -> final [label="release permitted"];
+ lower -> fail [label="unsupported and uncontrolled"];
+ final -> fail [label="criteria unmet"];
+ final -> ok [label="pass"];
+
 }

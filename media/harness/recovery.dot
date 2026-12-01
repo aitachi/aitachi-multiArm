@@ -1,0 +1,27 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#ffffff", pad=0.28, nodesep=0.30, ranksep=0.42, fontname="DejaVu Sans", fontsize=17, labelloc=t, fontcolor="#122b40"];
+ node [shape=box, style="rounded,filled", color="#7893a3", fillcolor="#eff5f8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+ edge [color="#506980", fontcolor="#354e63", arrowsize=0.68, fontname="DejaVu Sans", fontsize=10];
+ label="Supervision  /  Retry, resume and stop conditions";
+
+ start [label="Acquire run lock\nRead run and attempt records"];
+ cache [label="Reuse accepted step result",fillcolor="#d7f1e4"];
+ worker [label="Start isolated worker\nMonitor progress and total deadline"];
+ cls [shape=diamond,label="Classify outcome"];
+ accepted [label="Validate skill, seed, success\nand command / feedback counts"];
+ stop [label="Stop for correction",fillcolor="#ffecdc"];
+ resume [label="Keep snapshot epoch\nResume saved stages if available"];
+ fresh [label="Advance snapshot epoch\nRebuild physical scene"];
+ budget [shape=diamond,label="Attempts remaining?"];
+ done [label="Return accepted result",fillcolor="#d7f1e4"];
+ exhausted [label="Report last failure",fillcolor="#ffecdc"];
+ start -> cache [label="already accepted"]; start -> worker [label="pending; budget available"];
+ worker -> cls; cls -> stop [label="configuration / invalid model output"];
+ cls -> accepted [label="result received"]; accepted -> done [label="pass"];
+ accepted -> fresh [label="rejected"];
+ cls -> resume [label="transport / deadline / stall / crash"];
+ cls -> fresh [label="grasp / rail / tracking / worker error"];
+ fresh -> budget; resume -> budget;
+ budget -> worker [label="yes"]; budget -> exhausted [label="no"];
+
+}

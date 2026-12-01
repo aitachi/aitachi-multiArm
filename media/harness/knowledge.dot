@@ -1,7 +1,27 @@
-digraph knowledge {
-graph [rankdir=LR,bgcolor="#F8FAFC",pad=.35,ranksep=.55,nodesep=.35];
-node [shape=box,style="rounded,filled",fillcolor="#EAF0FA",color="#526B91",fontname="DejaVu Sans",fontsize=13];
-edge [fontname="DejaVu Sans",fontsize=10,color="#526B91"];
-run [label="Run"]; recipe [label="Handoff + storage"]; payload [label="One free payload"]; stage [label="Stage"]; contact [label="Contact and pose"]; snapshot [label="Physics snapshot"]; repair [label="Verified repair"]; policy [label="Cartesian VLA"]; ctl [label="V10 ROS / MuJoCo"];
-run -> recipe [label="selects"]; recipe -> payload [label="tracks"]; recipe -> stage [label="orders"]; stage -> policy [label="handoff target"]; policy -> ctl [label="IK"]; ctl -> contact [label="measures"]; contact -> payload [label="identifies holder"]; contact -> stage [label="gates release"]; stage -> snapshot [label="persists"]; repair -> stage [label="aligns next probe"]; run -> repair [label="remembers on success"];
+digraph G {
+ graph [rankdir=TB, bgcolor="#ffffff", pad=0.28, nodesep=0.30, ranksep=0.42, fontname="DejaVu Sans", fontsize=17, labelloc=t, fontcolor="#122b40"];
+ node [shape=box, style="rounded,filled", color="#7893a3", fillcolor="#eff5f8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.10"];
+ edge [color="#506980", fontcolor="#354e63", arrowsize=0.68, fontname="DejaVu Sans", fontsize=10];
+ label="Execution data model  /  Identity, observations and persistence";
+
+ instruction [label="Instruction + seed"];
+ route [label="Router\nAliases or corpus retrieval"];
+ corpus [shape=folder,label="Labeled task phrases"];
+ run [shape=cylinder,label="runs · SQLite\nRun ID, instruction, seed,\nplan and completed results"];
+ skill [label="Ordered skill plan"];
+ req [label="Step request\nSkill, seed, prompt and tools"];
+ att [shape=cylinder,label="attempts · separate SQLite DB\n(run, step, number)\nstatus, detail and timestamps"];
+ engine [label="Simulation worker\nVLA targets → IK → joint commands"];
+ snapshot [shape=folder,label="Stage NPZ files\nIntegration state, IK and target"];
+ obs [label="Stage observations\nLeft / right grip, rail travel, pose"];
+ result [label="Step result\nTask, seed, success and DDS counts"];
+ mem [shape=cylinder,label="repairs · SQLite\nTask, fault, action and contact sample"];
+ instruction -> route; corpus -> route [label="match"];
+ route -> skill [label="selects"]; skill -> run [label="stored in"]; run -> req [label="next unfinished step"];
+ req -> att [label="supervise"]; att -> engine [label="launch worker"];
+ engine -> snapshot [label="save after stage"]; snapshot -> engine [label="restore by index + name"];
+ engine -> obs [label="measure"]; obs -> result [label="evaluate"];
+ result -> run [label="append if accepted"]; result -> att [label="close attempt"];
+ result -> mem [label="accepted realignment only"]; mem -> req [label="recall by task"];
+
 }
