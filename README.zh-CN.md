@@ -37,9 +37,9 @@ python -m openarmx_project.harness '左手把方块递给右手，再把它放�
 
 ## 任务名片
 
-| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面 | 毛巾对折 · 俯视 |
-|---|---|---|
-| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) |
+| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面 | 毛巾对折 · 俯视 | 快递件翻面 · 侧视（H3 生成） |
+|---|---|---|---|
+| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![双臂分两次夹放，将快递件翻面](media/parcel/side-two-grasps.gif) |
 
 | 仿真任务 | 必须观察到的物理事件 |
 |---|---|

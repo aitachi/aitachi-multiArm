@@ -49,9 +49,9 @@ python -m openarmx_project.harness '左手把方块递给右手，再把它放�
 
 ## Task cards
 
-| Drawer storage · side | Drawer storage · front | Towel folding · overhead |
-|---|---|---|
-| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) |
+| Drawer storage · side | Drawer storage · front | Towel folding · overhead | Parcel flip · side (H3-generated) |
+|---|---|---|---|
+| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![Two successive grasps flip the parcel](media/parcel/side-two-grasps.gif) |
 
 | Task | Physical acceptance criterion |
 |---|---|
