@@ -75,7 +75,7 @@ def arm_section():
                 ]
             )
         videos.append(
-            f'<figure><video controls preload="metadata" width="100%" src="{root}refined/{task}.mp4"></video><figcaption>{title} · {link(root + "refined/" + task + ".json", "阶段与坐标")}</figcaption></figure>'
+            f'<figure><figcaption>{title} · {link(root + "refined/" + task + ".json", "阶段与坐标")}</figcaption></figure>'
         )
     scores = read(root + "grasp_rl/scores.csv")
     rl = []
