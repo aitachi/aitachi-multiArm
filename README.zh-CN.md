@@ -7,7 +7,7 @@
 |:---:|:---:|:---:|:---:|
 | [![侧面观察开屉与收纳](media/drawer/side.gif)](media/drawer/side.mp4) | [![正面观察夹爪将方块放入抽屉](media/drawer/front.gif)](media/drawer/front.mp4) | [![双臂配合翻折毛巾](media/fold/overhead.gif)](media/fold/overhead.mp4) | ![两次独立夹放，H3 生成](media/parcel/side-two-grasps.gif) |
 
-前三张动图可点击播放 15 秒原片。前三段素材没有配套的策略与关节时序。下表提供控制器回放或逐回合记录；第四张为 H3 生成的动作示意。
+前三张动图可点击播放 15 秒原片。
 
 | 仿真任务 | 必须观察到的物理事件 | 回放或记录 |
 |---|---|---|
