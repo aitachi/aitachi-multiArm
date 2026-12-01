@@ -154,6 +154,57 @@ ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=92 python -m openarmx_project.tabletop.ros > 
 python scripts/benchmarks/check_ros.py tabletop-ros-run.jsonl
 ```
 
+### OpenArmX V10 双臂位置控制仿真
+
+在仓库根目录运行。使用兼容 Humble 的 Python 3.10 环境，安装项目 requirements、PyYAML，以及 ROS 的 rclpy、std_msgs 和 sensor_msgs。适配器校验上游固定版本 YAML 的摘要，并从中读取左右臂的关节顺序。
+
+```bash
+source /opt/ros/humble/setup.bash
+curl -fL 'https://raw.githubusercontent.com/openarmx/openarmx_ros2/bc45d1a6c8e0474e0530a7ba924ae14c2b43cc5a/openarmx_bringup/config/v10_controllers/openarmx_v10_bimanual_controllers.yaml' -o /tmp/openarmx-v10.yaml
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=97 MUJOCO_GL=egl python -m openarmx_project.tabletop.v10_ros /tmp/openarmx-v10.yaml
+```
+
+话题位于 `/jobs_tabletop_sim` 命名空间。策略向 `left_forward_position_controller/commands` 和 `right_forward_position_controller/commands` 分别发送 `std_msgs/msg/Float64MultiArray`，每条含七个臂关节角（rad）和一个手指位移（m）。MuJoCo 伺服节点将位移同步给同侧第二根手指，在下一次物理步进前通过 `joint_states` 回传 18 个实测位置（sensor_msgs/msg/JointState）。可在另一终端加载 Humble 并设置相同的 ROS_DOMAIN_ID 和 ROS_LOCALHOST_ONLY，运行 `ros2 topic list -t` 查看接口。
+
+种子 910 下，抽屉、交接和对折各通过一次任务验收，分别完成 800、1,200、800 对双臂指令，每对收到一条状态反馈。本次验证覆盖上游位置话题、关节映射和 MuJoCo 执行链路；厂商 controller_manager、MoveIt 和 CAN 驱动未参与。 [适配器](openarmx_project/tabletop/v10_ros.py) · [逐任务记录](logs/tabletop-v10-ros.jsonl)
+
+### 支持断点恢复的双臂仿真 Harness
+
+路由器识别三个技能名（`drawer`、`handoff`、`fold`）及登记的中英文短语，将“先抽屉收纳，然后双臂交接，再折毛巾”解析成有序计划。登记短语直接匹配；其他子句按字符二元组检索示例，最高分过低或与第二类分差过小时，在执行前拒识。SQLite 按运行 ID 保存原始指令、种子、计划和已验收的观测。每步循环从 memory 取回 context，生成包含历史、下一技能和策略指令的结构化 prompt，再由仿真工具调用已有策略和 V10 ROS 桥。只有任务通过且指令、反馈计数一致时才写入完成检查点。
+
+每个技能使用独立的 MuJoCo 场景。重启后从首个未完成技能开始；中途退出的技能会从该回合起点重跑。多个仿真实例并行时请分别设置 ROS_DOMAIN_ID。在仓库根目录按上节下载控制器 YAML 后，可运行以下命令。
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl
+python -m openarmx_project.harness '先抽屉收纳，然后双臂交接，再折毛巾' --run-id workcell-1 --memory workcell.sqlite --controller-yaml /tmp/openarmx-v10.yaml --max-steps 1
+python -m openarmx_project.harness --run-id workcell-1 --memory workcell.sqlite --controller-yaml /tmp/openarmx-v10.yaml
+python -m unittest discover -s tests -v
+python scripts/evaluate_harness.py
+```
+
+[Harness](openarmx_project/harness) · [JSONL](logs/tabletop-harness-resume.jsonl)
+
+**技能如何驱动 VLA。** 三个技能组合了 22 种阶段工具。抽屉技能调用 9 次，交接 14 次，对折 9 次。各工具复用现有笛卡尔策略头，输入当前阶段、技能的标准策略指令和相机估计位置，输出左右臂目标位姿与夹爪开度，再经逆运动学和 V10 ROS 桥执行。同一技能的全部阶段共用物理场景。每次验收保存工具顺序、匹配的 memory ID、跟踪偏差峰值、接触事件和反馈数。
+
+**记忆与分类。** Qwen Plus 生成了 396 条中文任务示例，其中 300 条用于检索，48 条用于调参，48 条用于留出测试；调参和测试分别另加 5 条人工编写的否定或范围外指令。验证集网格搜索选出 Jaccard 相似度阈值 0.16、类别分差 0.04。留出测试中，48 条有效指令正确执行分类 45 条，5 条范围外探针全部拒绝，错误分配为 0。三条拒识均为间接表达交接的 M324、M332、M340。这些文本只用于路由，执行观测均来自仿真。[语料](openarmx_project/harness/memory.jsonl) · [分类结果](logs/tabletop-harness-classification.json)
+
+**异常检测与恢复。** Linux 监督进程为每次尝试创建独立的仿真进程。每步默认最多尝试 3 次，整步限时 180 秒，连续 45 秒没有推理或 DDS 进度即终止（可调整 `--attempts`、`--timeout`、`--stall`）。臂关节跟踪误差超过 0.75 rad 且持续 0.25 仿真秒会触发偏离检测。崩溃、任务判据失败、反馈缺失、非有限模型输出和持续偏离均记录分类，重试时以原种子重建场景。配置错误会结束本次调用，便于先修正配置。查看检查点库旁的 `<memory>.attempts.sqlite` 中的 `attempts` 表可查步骤、次数、原因和时间。耗尽预算后任务停止，排查后可显式调高次数继续。
+
+**自启动。** 可选的 systemd 用户服务在用户管理器启动时恢复指定任务，监督进程异常退出后自动拉起。先复制环境样例并编辑绝对路径和指令，再启用服务。需要在登录前运行时，主机须支持开机启动用户管理器，例如已开启 lingering。整机冻结时，恢复执行依赖操作系统重新可用。
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp deploy/aitachi-harness.env.example ~/.config/aitachi-harness.env
+# Edit ~/.config/aitachi-harness.env before enabling the unit.
+cp deploy/aitachi-harness.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now aitachi-harness.service
+journalctl --user -u aitachi-harness.service
+```
+
+**验证。** 抽屉、交接和对折在种子 910、911、912 上各验证一次，9/9 通过，共 8,400 对指令与反馈。每种阶段工具均在三个相机坐标上对比基线策略输出。功能测试覆盖分类、提示与记忆、阶段组合、动作校验、验收、超时与崩溃、重试与断点恢复，每组至少三个用例。真实用户服务还分别验证了初次启动、强制终止监督进程后的自动恢复、以及再次启动已完成任务时跳过执行。[40 项测试](logs/tabletop-harness-tests.txt) · [九个仿真回合](logs/tabletop-harness-episodes.jsonl) · [服务恢复结果](logs/tabletop-harness-systemd.json)
+
 实物工位仍需完成相机外参、夹爪零点及力限标定、整臂自碰撞检查、CAN 与 ros2_control 时序核验，并采集重复执行记录。接触参数修订后，三个任务的最大采样负接触距分别为 **0.65、0.85、3.31 mm**。布料抓片与约束也需要在真实材料上单独验证。[接触诊断](results/tabletop/compliance.csv) · [厂商运控](https://github.com/openarmx/openarmx_ros2)
 
 主项目在 [openarmx_project/tabletop](openarmx_project/tabletop)。早期滑块与铰链代理实验的算法在 [manipulation_lab](manipulation_lab)，权重与记录在 [results/bimanual](results/bimanual)。骨架衍生自 [OpenArmX Description](https://github.com/openarmx/openarmx_description)，附[上游许可](openarmx_project/tabletop/V10-LICENSE)。

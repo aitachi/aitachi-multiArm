@@ -55,3 +55,5 @@ ROS_DOMAIN_ID=92 ROS_LOCALHOST_ONLY=1 .venv/bin/python -m openarmx_project.table
 ```
 
 训练与消融的物理配置为 standard；refined 视频用更硬的接触参数，布料使用 raised_tabs 工装。两个 RL 模块均支持在**同一代码、模型与参数**下用 --resume 继续未写完的确定性回合。语言基线只学受控词表的阶段目标和终止位。夹持 RL 在两个决策时刻选择开度，第二次读取两侧法向力。ROS 2 仅用 /jobs_tabletop_sim 话题。视频依赖 Pillow、Noto CJK 字体和 FFmpeg。验证程序依赖 ffprobe。仿真自碰撞、真实布料材料参数、相机遮挡、厂商 ros2_control 和 CAN 时序仍需独立验收。
+
+V10 双臂位置控制话题、任务 Harness、验证记录和启动命令见[中文运行说明](../README.zh-CN.md#openarmx-v10-双臂位置控制仿真)。

@@ -156,6 +156,57 @@ ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=92 python -m openarmx_project.tabletop.ros > 
 python scripts/benchmarks/check_ros.py tabletop-ros-run.jsonl
 ```
 
+### OpenArmX V10 forward-position simulation
+
+Run from the repository root using a Humble-compatible Python 3.10 environment with the project requirements, PyYAML, rclpy, std_msgs and sensor_msgs. The adapter checks the pinned upstream controller YAML digest and reads the joint order for both arms.
+
+```bash
+source /opt/ros/humble/setup.bash
+curl -fL 'https://raw.githubusercontent.com/openarmx/openarmx_ros2/bc45d1a6c8e0474e0530a7ba924ae14c2b43cc5a/openarmx_bringup/config/v10_controllers/openarmx_v10_bimanual_controllers.yaml' -o /tmp/openarmx-v10.yaml
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=97 MUJOCO_GL=egl python -m openarmx_project.tabletop.v10_ros /tmp/openarmx-v10.yaml
+```
+
+Under the namespace `/jobs_tabletop_sim`, the policy publishes `std_msgs/msg/Float64MultiArray` to `left_forward_position_controller/commands` and `right_forward_position_controller/commands`. Each array contains seven arm positions (rad) and one finger position (m). The MuJoCo servo mirrors that position to the second finger and publishes all 18 measured positions on `joint_states` (sensor_msgs/msg/JointState) before the next physics step. For live inspection, use `ros2 topic list -t` in a second Humble shell with the same domain and localhost settings.
+
+All three tasks passed on seed 910, with 800 / 1,200 / 800 paired commands and matching feedback samples. This run exercises the upstream topic and configuration contract with a MuJoCo implementation of the servo. The vendor controller_manager, MoveIt and CAN driver are outside this test. [Adapter](openarmx_project/tabletop/v10_ros.py) · [Per-task measurements](logs/tabletop-v10-ros.jsonl)
+
+### Resumable simulation harness
+
+The rule-based router accepts the three skill names (`drawer`, `handoff`, `fold`), their registered English/Chinese phrases and ordered sequences such as “fold the towel then hand off the block”. Registered aliases match directly. Other clauses use character-bigram similarity against indexed examples; low scores or an insufficient lead over the runner-up reject the plan. SQLite stores the original prompt, seed, plan and accepted observations by run ID. Before each call, the loop retrieves that context and builds a structured request with the completed history, next skill and learned policy instruction. The simulation tool executes that skill through the V10 ROS bridge. Task acceptance and matching feedback counts gate the next checkpoint.
+
+Each skill starts a fresh MuJoCo scene. Resume continues at the first unfinished skill; an interrupted skill runs again from its initial scene. Use a separate ROS domain for concurrent simulators. From the repo root, download the pinned controller YAML above, then run:
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=97 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl
+python -m openarmx_project.harness '先抽屉收纳，然后双臂交接，再折毛巾' --run-id workcell-1 --memory workcell.sqlite --controller-yaml /tmp/openarmx-v10.yaml --max-steps 1
+python -m openarmx_project.harness --run-id workcell-1 --memory workcell.sqlite --controller-yaml /tmp/openarmx-v10.yaml
+python -m unittest discover -s tests -v
+python scripts/evaluate_harness.py
+```
+
+[Harness](openarmx_project/harness) · [JSONL](logs/tabletop-harness-resume.jsonl)
+
+**Skill execution.** The three recipes call 22 distinct stage tools. Drawer storage uses 9 calls, handoff 14, and folding 9. Tools share the existing learned Cartesian policy head. Each tool combines its stage, the canonical skill instruction and a camera-derived coordinate to output the two arm poses and gripper targets. The stage sequence stays in one MuJoCo scene for the skill. The existing IK and V10 bridge turn those outputs into ROS commands. Every accepted episode records the called tools, matched memory ID, tracking peak, physical events and feedback count.
+
+**Memory and classification.** Qwen Plus generated 396 synthetic Chinese task examples. Of these, 300 are indexed, 48 are reserved for tuning and 48 for testing. Both evaluation splits also include five authored out-of-scope/negative probes. A grid search on validation selected Jaccard score 0.16 and inter-class margin 0.04. Holdout routing accepted 45/48 in-scope examples, rejected all five probes, and made zero wrong assignments. The three abstentions are M324, M332 and M340 (indirect handoff wording). Text examples are routing data; physical observations come from the simulator. [Corpus](openarmx_project/harness/memory.jsonl) · [Evaluation](logs/tabletop-harness-classification.json)
+
+**Detection and recovery.** A Linux supervisor creates a new simulation worker for every attempt. Defaults are three attempts per step, a 180 s wall-clock deadline and 45 s without DDS/inference progress (`--attempts`, `--timeout`, `--stall`). The guard detects arm errors above 0.75 rad sustained for 0.25 simulated seconds. Crashes, failed task predicates, lost feedback, nonfinite output and sustained tracking errors are logged; retries recreate the scene at the recorded seed. Invalid configuration stops the invocation for correction. Inspect the sibling `<memory>.attempts.sqlite` database (table `attempts`) for the step, attempt, fault class, detail and timestamps. Exhausted runs stay stopped; after diagnosis a higher explicit attempt budget permits another try.
+
+**Automatic startup.** The optional user service resumes a configured run when the user manager starts and restarts after an abnormal supervisor exit. Copy the example below, edit absolute paths and the instruction, then enable the unit. Startup before login requires a user manager at boot (for example, systemd lingering). A whole-host freeze requires the host to recover before this service can run.
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp deploy/aitachi-harness.env.example ~/.config/aitachi-harness.env
+# Edit ~/.config/aitachi-harness.env before enabling the unit.
+cp deploy/aitachi-harness.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now aitachi-harness.service
+journalctl --user -u aitachi-harness.service
+```
+
+**Verification.** All three skills passed at seeds 910, 911 and 912 (9/9, 8,400 paired exchanges). Stage outputs were compared with the baseline policy at three camera coordinates. The suite exercises three or more cases per feature group: routing, prompt and memory, stage execution, action validation, acceptance, timeout/crash supervision, retry and restart. A user-service test covered initial activation, forced supervisor death with automatic recovery, and repeat activation of a completed run. [40 test cases](logs/tabletop-harness-tests.txt) · [Nine episode records](logs/tabletop-harness-episodes.jsonl) · [Service recovery](logs/tabletop-harness-systemd.json)
+
 Hardware commissioning still requires camera-to-base and finger calibration, measured force limits, full collision geometry, CAN/ros2_control timing and repeated trials on the target workcell. The refined simulation reduced worst sampled penetration to **0.65 mm** on drawer storage, **0.85 mm** on handoff and **3.31 mm** on the tabbed cloth. Hardware success rates have not been measured here. [Contact diagnostics](results/tabletop/compliance.csv) · [Vendor ROS 2 stack](https://github.com/openarmx/openarmx_ros2)
 
 The executable tabletop benchmark is in [openarmx_project/tabletop](openarmx_project/tabletop). The earlier slider/hinge benchmark and checkpoints are archived separately in [manipulation_lab](manipulation_lab) and [results/bimanual](results/bimanual). The V10 skeleton derives from [OpenArmX Description](https://github.com/openarmx/openarmx_description) and carries its [upstream license](openarmx_project/tabletop/V10-LICENSE).

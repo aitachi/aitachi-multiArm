@@ -1,0 +1,16 @@
+[Unit]
+Description=Resume the Aitachi OpenArmX simulation task
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/aitachi-harness.env
+ExecStart=/bin/bash -c 'cd "$$HARNESS_REPO" && source /opt/ros/humble/setup.bash && exec "$$HARNESS_PYTHON" -m openarmx_project.harness "$$HARNESS_INSTRUCTION" --run-id "$$HARNESS_RUN_ID" --memory "$$HARNESS_MEMORY" --controller-yaml "$$HARNESS_CONFIG"'
+Restart=on-abnormal
+RestartSec=5
+TimeoutStartSec=infinity
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

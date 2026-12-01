@@ -1,0 +1,45 @@
+test_check_1 (test_harness_matrix.Matrix) ... ok
+test_check_2 (test_harness_matrix.Matrix) ... ok
+test_check_3 (test_harness_matrix.Matrix) ... ok
+test_check_4 (test_harness_matrix.Matrix) ... ok
+test_check_5 (test_harness_matrix.Matrix) ... ok
+test_failure_1 (test_harness_matrix.Matrix) ... ok
+test_failure_2 (test_harness_matrix.Matrix) ... ok
+test_failure_3 (test_harness_matrix.Matrix) ... ok
+test_invalid_output_1 (test_harness_matrix.Matrix) ... ok
+test_invalid_output_2 (test_harness_matrix.Matrix) ... ok
+test_invalid_output_3 (test_harness_matrix.Matrix) ... ok
+test_negative_1 (test_harness_matrix.Matrix) ... ok
+test_negative_2 (test_harness_matrix.Matrix) ... ok
+test_negative_3 (test_harness_matrix.Matrix) ... ok
+test_negative_4 (test_harness_matrix.Matrix) ... ok
+test_recovery_1 (test_harness_matrix.Matrix) ... ok
+test_recovery_2 (test_harness_matrix.Matrix) ... ok
+test_recovery_3 (test_harness_matrix.Matrix) ... ok
+test_restart_1 (test_harness_matrix.Matrix) ... ok
+test_restart_2 (test_harness_matrix.Matrix) ... ok
+test_restart_3 (test_harness_matrix.Matrix) ... ok
+test_sequence_1 (test_harness_matrix.Matrix) ... ok
+test_sequence_2 (test_harness_matrix.Matrix) ... ok
+test_sequence_3 (test_harness_matrix.Matrix) ... ok
+test_skill_1 (test_harness_matrix.Matrix) ... ok
+test_skill_2 (test_harness_matrix.Matrix) ... ok
+test_skill_3 (test_harness_matrix.Matrix) ... ok
+test_stale_1 (test_harness_matrix.Matrix) ... ok
+test_stale_2 (test_harness_matrix.Matrix) ... ok
+test_stale_3 (test_harness_matrix.Matrix) ... ok
+test_ambiguous_tasks (test_harness_matrix.SemanticGuards) ... ok
+test_reverse_transfer (test_harness_matrix.SemanticGuards) ... ok
+test_unsupported_count (test_harness_matrix.SemanticGuards) ... ok
+test_nonfinite_feedback (test_harness_matrix.TrackingTests) ... ok
+test_sustained_deviation (test_harness_matrix.TrackingTests) ... ok
+test_transient_resets (test_harness_matrix.TrackingTests) ... ok
+test_failed_step_retries (test_tabletop_harness.HarnessTests) ... ok
+test_resume (test_tabletop_harness.HarnessTests) ... ok
+test_route (test_tabletop_harness.HarnessTests) ... ok
+test_skill_prompt (test_tabletop_harness.HarnessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.379s
+
+OK
