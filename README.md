@@ -1,5 +1,17 @@
 # Aitachi MultiArm
 
+## 双臂机器人长程任务编排与异常恢复
+
+Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂仍持物时，恢复工具重新定位物体并对准接收臂。传输中断时可从阶段快照恢复，物理验收失败时可重置场景重试。持续场景已验证交接至收纳的任务组合，其他技能按既有方式独立初始化。
+
+| 评测 | 测试方式 | 结果 |
+| --- | --- | --- |
+| Harness 长程执行 | 3 个种子配对运行正常、强制抓取失败、经验召回三种条件 | 9/9 通过，13,200 条指令均收到状态反馈 |
+| 异常与重启回归 | 覆盖滑脱、轨道卡滞、无效预测、指令歧义、重复执行及重启边界 | 49 项自动化测试通过 |
+| 策略稳健性 | 3 类任务 × 2 种定位条件 × 5 种策略 × 100 个留出摆位，共 3,000 回合 | PPO 常规定位 290/300（96.7%），20 mm 偏差 47/300（15.7%） |
+
+前两行来自本仓库的 [Harness 执行日志](logs/workcell-episodes.jsonl) 和 [回归记录](logs/workcell-tests.txt)。第三行来自独立的策略评测。按任务报告回合数和工况的做法可参照 [LeRobot 的 RoboTwin 2.0 评测协议](https://huggingface.co/docs/lerobot/en/robotwin)。上述结果适用于各自的仿真协议，现场验收另行评估。
+
 ## Handoff and storage in one scene
 
 The left arm transfers one free payload to the right arm and opens the drawer. The right arm places the same payload in the tray. These four frames come from seed 910: missed grip, recovered grip, drawer opening and final release.
