@@ -10,6 +10,13 @@ Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂
 | 异常与重启回归 | 覆盖滑脱、轨道卡滞、无效预测、指令歧义、重复执行及重启边界 | 49 项自动化测试通过 |
 | 策略稳健性 | 3 类任务 × 2 种定位条件 × 5 种策略 × 100 个留出摆位，共 3,000 回合 | PPO 常规定位 290/300（96.7%），20 mm 偏差 47/300（15.7%） |
 
+## Task cards
+
+| Drawer storage · side | Drawer storage · front | Towel folding · overhead | Parcel flip · side (H3-generated) |
+|---|---|---|---|
+| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![Two successive grasps flip the parcel](media/parcel/side-two-grasps.gif) |
+| The left arm opens the drawer while the right arm places the block inside. | The front view shows the gripper lowering the block into the drawer. | The overhead view shows both arms folding the towel in half. | Two successive grasps turn the parcel to orient its label. |
+
 按任务报告回合数和工况的做法可参照 [LeRobot 的 RoboTwin 2.0 评测协议](https://huggingface.co/docs/lerobot/en/robotwin)。上述结果适用于各自的仿真协议，现场验收另行评估。
 
 ## Handoff and storage in one scene
@@ -47,11 +54,7 @@ python -m openarmx_project.harness '左手把方块递给右手，再把它放�
 | Automated tests | 49 passed, including a jammed rail, slipping receiver, NaN, ambiguous references, duplicate-run exclusion and three restart boundaries |
 | Supervisor stall | SIGSTOP in a temporary user service triggered a watchdog restart; attempts progressed from interrupted to accepted |
 
-## Task cards
-
-| Drawer storage · side | Drawer storage · front | Towel folding · overhead | Parcel flip · side (H3-generated) |
-|---|---|---|---|
-| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![Two successive grasps flip the parcel](media/parcel/side-two-grasps.gif) |
+### Simulation acceptance criteria
 
 | Task | Physical acceptance criterion |
 |---|---|
