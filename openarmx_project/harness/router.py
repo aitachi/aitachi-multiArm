@@ -12,7 +12,12 @@ def clauses(instruction):
                     instruction.strip().lower().rstrip("。.!！"))
 
 
-def route(instruction):
+def route(instruction, *, domain="tabletop"):
+    if domain in ("parcel", "parcel-qwen"):
+        from .parcel import identify
+        return [identify(part.strip(), use_qwen=domain == "parcel-qwen") for part in clauses(instruction)]
+    if domain != "tabletop":
+        raise ValueError(f"Unknown task domain: {domain}")
     aliases = {phrase: skill.name for skill in SKILLS.values()
                for phrase in (skill.name, skill.policy_prompt, *skill.aliases)}
     if instruction.strip().lower().rstrip("。.!！") in (

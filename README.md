@@ -226,3 +226,27 @@ journalctl --user -u aitachi-harness.service
 Hardware commissioning still requires camera-to-base and finger calibration, measured force limits, full collision geometry, CAN/ros2_control timing and repeated trials on the target workcell. The refined simulation reduced worst sampled penetration to **0.65 mm** on drawer storage, **0.85 mm** on handoff and **3.31 mm** on the tabbed cloth. Hardware success rates have not been measured here.  · [Vendor ROS 2 stack](https://github.com/openarmx/openarmx_ros2)
 
 The executable tabletop benchmark is in [openarmx_project/tabletop](openarmx_project/tabletop). The earlier slider/hinge benchmark is in [manipulation_lab](manipulation_lab). The V10 skeleton derives from [OpenArmX Description](https://github.com/openarmx/openarmx_description) and carries its [upstream license](openarmx_project/tabletop/V10-LICENSE).
+
+## Parcel inspection and sorting
+
+The parcel domain adds 13 tools for one stationary, grippable carton at a time. Tasks cover induction, singulation, label presentation, weighing and dimensioning station placement, small and large parcel sorting, express and fragile handling, returns, damage quarantine, unreadable labels and dispatch. The caller supplies the classification. Each placement has a station-specific completion condition, such as a stable scale or a carton resting on padding. [Task catalog](openarmx_project/harness/parcel/catalog.json) · [Skill instructions](openarmx_project/harness/parcel/skills)
+
+Route instructions with `route(text, domain="parcel")`. Replay checks continuity between stations and accepts up to three observed attempts per step. Failures return a recovery action and retrieve a synthetic memory for that task and scenario. The fragile-parcel fixture contains a missed grasp followed by a verified placement.
+
+```bash
+python -m openarmx_project.harness.parcel tools
+python -m openarmx_project.harness.parcel plan "induct then singulate then present_label then weigh then measure then express"
+python -m openarmx_project.harness.parcel replay "易碎分拣" openarmx_project/harness/parcel/example.json
+python -m scripts.evaluate_parcel
+python -m unittest discover -s tests -p "test_parcel_harness.py"
+```
+
+DashScope `qwen3.8-2.4t-a95b` generated 100 Chinese memories per tool across five scenarios. Every fifth record is reserved for evaluation. On 260 same-generator holdout instructions, the router returned 250 correct plans, 1 incorrect plans and 9 abstentions. This split informed a pickup/destination fix. [Baseline report](logs/parcel-routing-baseline.json). Each row records its model and request ID. To regenerate, install `requests`, set `DASHSCOPE_API_KEY` and run `python -m openarmx_project.harness.parcel.generate_memory --output NEW_DIRECTORY`. [Memories](openarmx_project/harness/parcel/memory) · [Routing results](logs/parcel-routing.json) · [Regression log](logs/parcel-regression.txt)
+
+The openpi adapter passes an embodiment-specific observation and the selected prompt to `policy.infer`. Parcel evaluation covers software contracts and replay. Validation with a calibrated OpenArmX π0.5 checkpoint and physical sensors remains pending.
+
+### Failure replay and independent phrasing evaluation
+
+A separate prompt generated 130 conversational requests, excluded from retrieval. Local routing produced 59 correct, 1 incorrect and 70 abstained decisions. With Qwen fallback the counts were 125, 2 and 3. Pass `--qwen` to `plan` or `replay` to send low-confidence clauses to DashScope. [Evaluation requests](tests/parcel_blind.jsonl) · [Online predictions](logs/parcel-routing-online.json)
+
+Qwen supplied 182 fault descriptions and 39 requests requiring rejection or clarification. Each of the seven checkpoints per tool has a corrected attempt and a retry-exhaustion case. All 221 expectations passed. Logs pair the generation ID with synthetic observations, actual responses and retrieved memories. The full regression suite passed 57 tests. [Case data](tests/parcel_cases.jsonl) · [Replay log](logs/parcel-replay.jsonl) · [Replay script](scripts/replay_parcel_cases.py)

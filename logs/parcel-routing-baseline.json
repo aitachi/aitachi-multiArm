@@ -1,0 +1,283 @@
+{
+  "model": "qwen3.8-2.4t-a95b",
+  "generation_requests": 65,
+  "backend": "text routing",
+  "per_task": {
+    "induct": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "singulate": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "present_label": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 7,
+      "abstain": 12,
+      "wrong": 1
+    },
+    "weigh": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 15,
+      "wrong": 2,
+      "abstain": 3
+    },
+    "measure": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 8,
+      "abstain": 11,
+      "wrong": 1
+    },
+    "small_bin": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "large_bin": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "express": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "fragile": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "returns": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "damaged": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "unreadable": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "dispatch": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    }
+  },
+  "errors": [
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "请将上料位的轻型纸盒转运至面单相机区。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "这个纸盒要去面单相机区做复核，从上料位取。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "上料位有个纸盒需要面单复核，送过去"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "面单复核任务，取上料位纸盒放相机区"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "上料位的纸盒该去面单相机区了"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [
+        "induct"
+      ],
+      "instruction": "上料位有个轻型纸盒，夹起来送相机区复核面单。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "上料位那个轻型纸盒，夹去面单相机区复核。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "面单复核任务启动，上料位到相机区。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "把上料位已分类的纸盒移过去做面单复核"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "上料位纸盒转面单复核相机位"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "上料位那个盒子送面单相机区复核一下"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "把料位的纸盒移过去，面单要复核。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "这个已分类的盒子，搬到相机下复核面单。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [
+        "induct"
+      ],
+      "instruction": "上料位有纸盒待称重，搬过去。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [],
+      "instruction": "请将上料位的纸盒搬运到秤台称重。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [
+        "induct"
+      ],
+      "instruction": "上料位的盒子，放秤上称。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [],
+      "instruction": "上料位有个纸盒，夹到秤台去。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [],
+      "instruction": "上料位那个纸盒拿去上秤。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "上料位那个纸盒需要量方，麻烦放过去。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "把上料位那个轻型纸盒放测量框量方。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "上料位纸盒需要量方，目标位置是测量框。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "上料位有件待量方的，抓过去。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "把上料位那个已分好类的盒子送去测尺寸。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [
+        "induct"
+      ],
+      "instruction": "测一下这个盒子的体积，上料位取。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "把上料位的小纸盒夹到测量框去。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "量方流程：上料位到测量框，取纸盒。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "请从上料位取那个纸盒去测量框量方。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "上料位的纸盒该去测量框了，量个方。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "上料位纸盒，搬去测量框量方。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "量方任务，上料位纸盒移过去，放稳后确认姿态正确。"
+    },
+    {
+      "expected": "large_bin",
+      "predicted": [],
+      "instruction": "大件筐，把这个纸盒放进去"
+    },
+    {
+      "expected": "express",
+      "predicted": [],
+      "instruction": "那个加急纸盒放好了吧，再核实一下。"
+    },
+    {
+      "expected": "express",
+      "predicted": [],
+      "instruction": "加急纸盒入筐后检查一下有没有翻倒。"
+    },
+    {
+      "expected": "fragile",
+      "predicted": [],
+      "instruction": "一个纸盒，从这边拿到软垫筐，别摔了"
+    },
+    {
+      "expected": "fragile",
+      "predicted": [],
+      "instruction": "纸盒从分拣台到软垫筐，别掉了。"
+    },
+    {
+      "expected": "damaged",
+      "predicted": [],
+      "instruction": "把分拣台上这个破纸盒归入隔离格。"
+    },
+    {
+      "expected": "unreadable",
+      "predicted": [],
+      "instruction": "这个盒子识别不了码，先放无码待查格，完了看看放没放稳"
+    },
+    {
+      "expected": "unreadable",
+      "predicted": [],
+      "instruction": "把无码纸盒移到待查格，放完确认没压到别的"
+    }
+  ]
+}

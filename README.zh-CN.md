@@ -224,3 +224,34 @@ journalctl --user -u aitachi-harness.service
 实物工位仍需完成相机外参、夹爪零点及力限标定、整臂自碰撞检查、CAN 与 ros2_control 时序核验，并采集重复执行记录。接触参数修订后，三个任务的最大采样负接触距分别为 **0.65、0.85、3.31 mm**。布料抓片与约束也需要在真实材料上单独验证。 · [厂商运控](https://github.com/openarmx/openarmx_ros2)
 
 主项目在 [openarmx_project/tabletop](openarmx_project/tabletop)。早期滑块与铰链代理实验的算法在 [manipulation_lab](manipulation_lab)。骨架衍生自 [OpenArmX Description](https://github.com/openarmx/openarmx_description)，附[上游许可](openarmx_project/tabletop/V10-LICENSE)。
+
+## 快递验件与分拣 · 13 个代码级子任务
+
+限定工位为固定桌面，每次处理一个可稳定夹持的轻型封闭纸盒。13 个工具覆盖入站上料、单件分离、面单复核、上秤、量方、小件分拣、大件分拣、加急分拣、易碎分拣、退件分流、破损隔离、无码暂存和出库集包。大小、优先级及异常标签由上游提供。面单、秤面和量方工具分别要求面单进入视野、秤面稳定、纸盒完全进入测量框。每项的工具参数、放置提示和工位验收条件均可查询。[任务目录](openarmx_project/harness/parcel/catalog.json) · [13 份技能说明](openarmx_project/harness/parcel/skills)
+
+包裹域通过 Harness 的 `route(text, domain="parcel")` 识别中文指令和显式顺序。对同一件纸盒，编排器检查相邻工位、每次抓放的观察记录及工位专属反馈。失败时返回恢复动作和该情境的记忆，最多回放三次尝试。下例中的易碎件第一次抓取失败，第二次确认已落在软垫上。
+
+```bash
+python -m openarmx_project.harness.parcel tools
+python -m openarmx_project.harness.parcel plan "induct then singulate then present_label then weigh then measure then express"
+python -m openarmx_project.harness.parcel replay "易碎分拣" openarmx_project/harness/parcel/example.json
+python -m scripts.evaluate_parcel
+python -m unittest discover -s tests -p "test_parcel_harness.py"
+```
+
+阿里云 DashScope 的 `qwen3.8-2.4t-a95b` 生成了 1,300 条中文合成经验，每个子任务 100 条，均分为正常放置、定位偏移、抓取不稳、落点被占和放置复核五种情境。每组 20 条中固定留出 4 条，检索索引共 1,040 条。260 条同源留出指令中，250 条正确路由、1 条错分、9 条请求澄清。此组曾用于定位起点与终点混淆问题，修复前的结果见[基线日志](logs/parcel-routing-baseline.json)。每条保留生成请求 ID；复生成需要安装 `requests`、设置环境变量 `DASHSCOPE_API_KEY`，再运行 `python -m openarmx_project.harness.parcel.generate_memory --output NEW_DIRECTORY`。[合成记忆](openarmx_project/harness/parcel/memory) · [逐任务评测及错误明细](logs/parcel-routing.json) · [测试日志](logs/parcel-regression.txt)
+
+`infer_actions(key, observation, policy)` 将任务提示及调用方提供的图像与本体状态送入 [openpi](https://github.com/Physical-Intelligence/openpi) 策略接口。包裹验收目前覆盖意图识别、工具契约、异常恢复和策略接口测试。OpenArmX 专用 π0.5 权重、标定、传感器接入及实机成功率仍待验证。
+
+### 异常回放与独立措辞评测
+
+模型另行生成了 130 条口语指令、182 个异常场景描述及 39 条应拒绝或澄清的指令。独立措辞集使用另一份提示生成，未加入检索索引。以下计数均来自实际运行。
+
+| 130 条独立指令 | 正确 | 错分 | 请求澄清 |
+| --- | ---: | ---: | ---: |
+| 本地路由 | 59 | 1 | 70 |
+| 本地路由 + Qwen 低置信度回退 | 125 | 2 | 3 |
+
+对口语省略指令，可在 `plan` 或 `replay` 后添加 `--qwen`；该选项将低置信度子句发送至 DashScope，需配置上述环境变量。两个模式均保留对取消、目的地冲突及拆箱请求的检查。[口语集](tests/parcel_blind.jsonl) · [在线路由逐条结果](logs/parcel-routing-online.json)
+
+异常回放覆盖取件工位、定位、落点净空、夹持、释放、实测落位和工位专属反馈七个检查点。每个工具、每个故障各回放一次恢复成功、一次重试耗尽。182 个回放与 39 个拒识用例全部符合预期。每条日志包含模型生成场景的请求 ID，回放日志还记录合成观察、实际工具响应、命中的记忆及验收结果。全库 57 项自动化测试通过。[案例数据](tests/parcel_cases.jsonl) · [实际回放日志](logs/parcel-replay.jsonl) · [回放脚本](scripts/replay_parcel_cases.py)

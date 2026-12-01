@@ -1,0 +1,119 @@
+[
+  [
+    "induct",
+    "入站上料",
+    "接收台",
+    "上料位",
+    "induction pad",
+    "infeed_slot_occupied",
+    "Center the carton within the infeed slot."
+  ],
+  [
+    "singulate",
+    "单件分离",
+    "疏排区",
+    "单件格",
+    "singulation slot",
+    "one_carton_in_slot",
+    "Separate one accessible carton from its neighbors."
+  ],
+  [
+    "present_label",
+    "面单复核",
+    "上料位",
+    "面单相机区",
+    "label inspection pad",
+    "label_in_frame",
+    "Keep the visible label face up inside the camera frame."
+  ],
+  [
+    "weigh",
+    "上秤",
+    "上料位",
+    "秤台",
+    "scale platform",
+    "scale_stable",
+    "Place the carton fully on the scale and withdraw the gripper."
+  ],
+  [
+    "measure",
+    "量方",
+    "上料位",
+    "测量框",
+    "dimensioning pad",
+    "inside_measurement_frame",
+    "Keep all sides inside the measurement frame."
+  ],
+  [
+    "small_bin",
+    "小件分拣",
+    "分拣台",
+    "小件筐",
+    "small parcel bin",
+    "small_bin_contains_carton",
+    "Lower the small carton below the rim."
+  ],
+  [
+    "large_bin",
+    "大件分拣",
+    "分拣台",
+    "大件筐",
+    "large parcel bin",
+    "large_bin_contains_carton",
+    "Lower the grippable carton fully inside the large bin."
+  ],
+  [
+    "express",
+    "加急分拣",
+    "分拣台",
+    "加急筐",
+    "express bin",
+    "express_bin_confirmed",
+    "Use the tote marked for express delivery."
+  ],
+  [
+    "fragile",
+    "易碎分拣",
+    "分拣台",
+    "软垫筐",
+    "padded fragile bin",
+    "carton_on_padding",
+    "Lower onto the padding before opening the gripper."
+  ],
+  [
+    "returns",
+    "退件分流",
+    "分拣台",
+    "退件筐",
+    "returns bin",
+    "returns_bin_confirmed",
+    "Use the tote marked for returns."
+  ],
+  [
+    "damaged",
+    "破损隔离",
+    "分拣台",
+    "破损隔离格",
+    "damage quarantine tray",
+    "isolated_from_outbound",
+    "Keep the damaged carton separate from outgoing parcels."
+  ],
+  [
+    "unreadable",
+    "无码暂存",
+    "分拣台",
+    "无码待查格",
+    "unreadable label tray",
+    "held_for_manual_review",
+    "Leave the unscannable carton in the marked review slot."
+  ],
+  [
+    "dispatch",
+    "出库集包",
+    "复核台",
+    "发运周转箱",
+    "dispatch tote",
+    "dispatch_tote_confirmed",
+    "Lower the cleared carton inside the outbound tote."
+  ]
+]

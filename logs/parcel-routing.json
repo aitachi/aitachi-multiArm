@@ -1,0 +1,639 @@
+{
+  "blind": {
+    "correct": 59,
+    "abstain": 70,
+    "wrong": 1
+  },
+  "blind_errors": [
+    {
+      "expected": "induct",
+      "instruction": "上料位断流了赶紧补一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "把这车件喂上去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "供件台空了拉一批过来",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "接收台堆满了赶紧上料",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "上件位没货了补一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "把这堆包裹拉到喂件口去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "上料口快空了拉点货过去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "induct",
+      "instruction": "把货从收货台送上去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-04ad5442-8a34-9592-b4d8-ded46dc96cb7",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "把这摞拆成单件上格",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "别叠着放，一件一个格",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "这些分开来，一格一件",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "别成堆，单个单个放",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "拆散放格子里去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "一件一件来别压着",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "别挤一块，拆开单放",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "singulate",
+      "instruction": "把这些打散，单件入格",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-ace47fb0-fdc2-932d-af69-70b8434a9859",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "这个面单没拍清楚，重新过一下相机",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "帮我把这个件翻个面让相机扫一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "面单歪了，正一下再拍",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "这个件面单模糊，重新识别一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "帮我复核下这个面单地址对不对",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "面单没扫上，再过一遍相机",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "这个件面单朝下了，翻过来拍一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "帮我看下这个面单信息读出来没有",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "面单有折痕，重新拍一张试试",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "present_label",
+      "instruction": "这个件的面单再复核一遍",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a0ad7138-255c-9c43-bc77-f02e907096fc",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "过一下秤",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "放电子秤上称称",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "帮我过个秤",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "这件上磅",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "拿上去称一下",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "weigh",
+      "instruction": "过秤",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-9ec2e0e4-b51e-902e-854d-633c6059827a",
+      "predicted": []
+    },
+    {
+      "expected": "measure",
+      "instruction": "帮我卡一下这个包裹的方",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e8670711-8e02-9bf2-b6fe-0157c3b30b13",
+      "predicted": [
+        "weigh"
+      ]
+    },
+    {
+      "expected": "measure",
+      "instruction": "把件塞框里量个体积",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e8670711-8e02-9bf2-b6fe-0157c3b30b13",
+      "predicted": []
+    },
+    {
+      "expected": "measure",
+      "instruction": "这个件放框里看看多大",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e8670711-8e02-9bf2-b6fe-0157c3b30b13",
+      "predicted": []
+    },
+    {
+      "expected": "small_bin",
+      "instruction": "小件的拣出来放那边",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-fc2380b8-e093-987d-87d9-f6474b750ada",
+      "predicted": []
+    },
+    {
+      "expected": "large_bin",
+      "instruction": "超尺寸了，归大件那边",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-effd495b-08b3-9415-9472-ed6d66725b6b",
+      "predicted": []
+    },
+    {
+      "expected": "large_bin",
+      "instruction": "帮我扔大筐里",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-effd495b-08b3-9415-9472-ed6d66725b6b",
+      "predicted": []
+    },
+    {
+      "expected": "large_bin",
+      "instruction": "放那边大筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-effd495b-08b3-9415-9472-ed6d66725b6b",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "把这几个急件丢红筐里",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "台子上那些加急的帮我拣到急件筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "红标的别留了，赶紧归到急件筐去",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "手上这几个急的优先拣出来放急件筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "把加急的挑出来扔红筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "急件别压台子了，快拣到急件筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "台子上带加急标的都给我归到红筐里",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "express",
+      "instruction": "这几个赶时效的，直接丢急件筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-6254b88d-f9d8-993f-afa5-9c561b720efc",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "玻璃件单独走软筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "这批陶瓷的别上带子，放垫筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "易碎标贴的拣出来归软筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "这几个怕碎的给搁泡沫筐里",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "易碎的捞出来别混着走",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "这几件脆的单独放软筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "fragile",
+      "instruction": "易碎的先别上传送带，归到垫筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-e6e31b70-fd0e-9a79-82c1-70d7e5e23434",
+      "predicted": []
+    },
+    {
+      "expected": "returns",
+      "instruction": "退件丢筐里就行",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-28288b07-9d7a-909a-8b0f-d4981ae7842e",
+      "predicted": []
+    },
+    {
+      "expected": "returns",
+      "instruction": "把退的件分出来放那个筐",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-28288b07-9d7a-909a-8b0f-d4981ae7842e",
+      "predicted": []
+    },
+    {
+      "expected": "returns",
+      "instruction": "这单走退件，塞筐里",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-28288b07-9d7a-909a-8b0f-d4981ae7842e",
+      "predicted": []
+    },
+    {
+      "expected": "damaged",
+      "instruction": "把破的件挑出来放隔离区",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-7f19ebd8-ee20-9241-9cd6-9ec98bbdd585",
+      "predicted": []
+    },
+    {
+      "expected": "damaged",
+      "instruction": "这单外包装破了，归到破损那边",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-7f19ebd8-ee20-9241-9cd6-9ec98bbdd585",
+      "predicted": []
+    },
+    {
+      "expected": "damaged",
+      "instruction": "破损的别混正常件里，单独放",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-7f19ebd8-ee20-9241-9cd6-9ec98bbdd585",
+      "predicted": []
+    },
+    {
+      "expected": "damaged",
+      "instruction": "这票包装破了，走破损通道",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-7f19ebd8-ee20-9241-9cd6-9ec98bbdd585",
+      "predicted": []
+    },
+    {
+      "expected": "damaged",
+      "instruction": "破的件统一放破损格别混了",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-7f19ebd8-ee20-9241-9cd6-9ec98bbdd585",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "面单看不清，搁待查口吧",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "码花了，先放无码格等查",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "扫不上的，丢待查口",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "这个条码没了，先搁无码那边",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "面单烂了扫不出，放无码格",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "没识别出来，先丢待查口",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "码模糊了，放无码那边先",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "unreadable",
+      "instruction": "这单没有码，搁无码格",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-a4cb9884-6bf9-9547-aeba-7ea6d64a881d",
+      "predicted": []
+    },
+    {
+      "expected": "dispatch",
+      "instruction": "这批改完的打个包送发运箱",
+      "model": "qwen3.8-2.4t-a95b",
+      "request_id": "chatcmpl-b7de076d-d437-93f9-a2a1-48250bff0173",
+      "predicted": []
+    }
+  ],
+  "model": "qwen3.8-2.4t-a95b",
+  "generation_requests": 65,
+  "backend": "text routing",
+  "per_task": {
+    "induct": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "singulate": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "present_label": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "weigh": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "wrong": 1
+    },
+    "measure": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "small_bin": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "large_bin": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "express": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 18,
+      "abstain": 2
+    },
+    "fragile": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "returns": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "damaged": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 19,
+      "abstain": 1
+    },
+    "unreadable": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    },
+    "dispatch": {
+      "records": 100,
+      "holdout": 20,
+      "correct": 20
+    }
+  },
+  "errors": [
+    {
+      "expected": "induct",
+      "predicted": [],
+      "instruction": "上料位空了，从接收台补一个纸盒过去。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "把料位的纸盒移过去，面单要复核。"
+    },
+    {
+      "expected": "present_label",
+      "predicted": [],
+      "instruction": "这个已分类的盒子，搬到相机下复核面单。"
+    },
+    {
+      "expected": "weigh",
+      "predicted": [
+        "measure"
+      ],
+      "instruction": "上料位有纸盒待称重，搬过去。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "把上料位那个已分好类的盒子送去测尺寸。"
+    },
+    {
+      "expected": "measure",
+      "predicted": [],
+      "instruction": "测一下这个盒子的体积，上料位取。"
+    },
+    {
+      "expected": "large_bin",
+      "predicted": [],
+      "instruction": "大件筐，把这个纸盒放进去"
+    },
+    {
+      "expected": "express",
+      "predicted": [],
+      "instruction": "那个加急纸盒放好了吧，再核实一下。"
+    },
+    {
+      "expected": "express",
+      "predicted": [],
+      "instruction": "加急纸盒入筐后检查一下有没有翻倒。"
+    },
+    {
+      "expected": "damaged",
+      "predicted": [],
+      "instruction": "把分拣台上这个破纸盒归入隔离格。"
+    }
+  ]
+}

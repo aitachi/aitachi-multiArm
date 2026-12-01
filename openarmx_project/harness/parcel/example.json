@@ -1,0 +1,22 @@
+[
+  [
+    {
+      "location": "分拣台",
+      "pose_valid": true,
+      "target_clear": true,
+      "grip_confirmed": false,
+      "released": false,
+      "observed_at": "分拣台",
+      "carton_on_padding": false
+    },
+    {
+      "location": "分拣台",
+      "pose_valid": true,
+      "target_clear": true,
+      "grip_confirmed": true,
+      "released": true,
+      "observed_at": "软垫筐",
+      "carton_on_padding": true
+    }
+  ]
+]
