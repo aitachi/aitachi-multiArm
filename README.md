@@ -7,7 +7,7 @@
 |:---:|:---:|:---:|:---:|
 | [![Side view of drawer opening and block storage](media/drawer/side.gif)](media/drawer/side.mp4) | [![Front view of the gripper moving the block into the drawer](media/drawer/front.gif)](media/drawer/front.mp4) | [![Two grippers folding the towel](media/fold/overhead.gif)](media/fold/overhead.mp4) | ![Two separate grasps, H3-generated](media/parcel/side-two-grasps.gif) |
 
-The three supplied 15-second clips illustrate the intended workcell motions. The first three GIFs link to its full-resolution MP4. The three tabletop replay links below come from the evaluated simulator controller. The supplied clips have no synchronized policy or joint logs. The parcel GIF is an H3-generated motion illustration.
+The three supplied 15-second clips illustrate the intended workcell motions. 
 
 | Task | Physical acceptance criterion | Replay or records |
 |---|---|---|
