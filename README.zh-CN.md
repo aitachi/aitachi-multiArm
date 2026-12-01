@@ -14,8 +14,10 @@ Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂
 
 | 抽屉收纳 · 侧视 | 抽屉收纳 · 正面 | 毛巾对折 · 俯视 | 快递件翻面 · 侧视（H3 生成） |
 |---|---|---|---|
-| ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![双臂分两次夹放，将快递件翻面](media/parcel/side-two-grasps.gif) |
+| ![抽屉收纳侧视](media/drawer/side.gif) | ![抽屉收纳正面](media/drawer/front.gif) | ![毛巾对折俯视](media/fold/overhead.gif) | ![双臂分两次夹放，将快递件翻面](media/parcel/side-two-grasps.gif) |
 | 左臂拉开抽屉，右臂将方块放入。 | 从正面观察夹爪将方块放进抽屉的动作。 | 从上方观察双臂配合，将毛巾对折。 | 两次夹起并放下快递件，调整面单朝向。 |
+
+按任务报告回合数和工况的做法可参照 [LeRobot 的 RoboTwin 2.0 评测协议](https://huggingface.co/docs/lerobot/en/robotwin)。上述结果适用于各自的仿真协议，现场验收另行评估。
 
 ## 同一场景内的交接与入屉
 
@@ -130,7 +132,7 @@ RoboTwin 的 32 次回放均未测到物块抬升。两组 RoboDojo 使用相同
 
 从权重重新进入 MuJoCo，在交接摆位 943（训练种子 17）复现了原分支评分：token PPO 和优势条件克隆的终态误差均为 39.81 mm，离散 SAC 为 9.93 mm。[权重回放入口](openarmx_project/tabletop/grasp_replay.py)
 
-`python -m openarmx_project.tabletop.grasp_compare` · [Code](openarmx_project/tabletop/grasp_compare.py)
+`python -m openarmx_project.tabletop.grasp_compare` · [代码](openarmx_project/tabletop/grasp_compare.py)
 
 ## 运行与复现
 
@@ -160,7 +162,7 @@ python scripts/build_report.py
 
 云端 Humble 实测（种子 910）：收纳、交接、对折软件往返 P95 分别为 **0.886、0.710、0.770 ms**，共 2,800 次命令均有反馈。该计时包含同进程两个节点之间的 DDS 交换，不包含随后执行的物理积分或真机 CAN 总线。
 
-[ROS bridge](openarmx_project/tabletop/ros.py) · [Log validator](scripts/benchmarks/check_ros.py)
+[ROS 桥接节点](openarmx_project/tabletop/ros.py) · [日志校验工具](scripts/benchmarks/check_ros.py)
 
 ```bash
 source /opt/ros/humble/setup.bash

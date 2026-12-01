@@ -1,14 +1,14 @@
 # Aitachi MultiArm
 
-## 双臂机器人长程任务编排与异常恢复
+## Long-horizon task planning and failure recovery for a dual-arm robot
 
-Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂仍持物时，恢复工具重新定位物体并对准接收臂。传输中断时可从阶段快照恢复，物理验收失败时可重置场景重试。持续场景已验证交接至收纳的任务组合，其他技能按既有方式独立初始化。
+The harness breaks long-horizon instructions into stages that can be checked individually. If a grasp fails while the giving arm still holds the object, the recovery tool locates the object again and realigns the receiving arm. After a communication interruption, execution can resume from a stage snapshot. If physical acceptance checks fail, the harness can reset the scene and retry. The handoff-to-storage sequence has been validated in a single continuous scene. Other skills initialize their scenes independently.
 
-| 评测 | 测试方式 | 结果 |
+| Evaluation | Test method | Result |
 | --- | --- | --- |
-| Harness 长程执行 | 3 个种子配对运行正常、强制抓取失败、经验召回三种条件 | 9/9 通过，13,200 条指令均收到状态反馈 |
-| 异常与重启回归 | 覆盖滑脱、轨道卡滞、无效预测、指令歧义、重复执行及重启边界 | 49 项自动化测试通过 |
-| 策略稳健性 | 3 类任务 × 2 种定位条件 × 5 种策略 × 100 个留出摆位，共 3,000 回合 | PPO 常规定位 290/300（96.7%），20 mm 偏差 47/300（15.7%） |
+| Long-horizon harness execution | Three seeds, each tested under normal operation, a forced grasp failure, and recall of a previous repair | 9/9 trials passed. All 13,200 commands received state feedback. |
+| Failure and restart regression tests | Slippage, a jammed rail, invalid predictions, ambiguous instructions, duplicate execution, and restarts at stage boundaries | All 49 automated tests passed. |
+| Policy robustness | 3 tasks × 2 localization conditions × 5 policies × 100 held-out placements, for 3,000 episodes | PPO completed 290/300 trials (96.7%) with nominal localization and 47/300 (15.7%) with a 20 mm bias. |
 
 ## Task cards
 
@@ -17,7 +17,7 @@ Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂
 | ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![Two successive grasps flip the parcel](media/parcel/side-two-grasps.gif) |
 | The left arm opens the drawer while the right arm places the block inside. | The front view shows the gripper lowering the block into the drawer. | The overhead view shows both arms folding the towel in half. | Two successive grasps turn the parcel to orient its label. |
 
-按任务报告回合数和工况的做法可参照 [LeRobot 的 RoboTwin 2.0 评测协议](https://huggingface.co/docs/lerobot/en/robotwin)。上述结果适用于各自的仿真协议，现场验收另行评估。
+For an example of reporting episode counts and operating conditions by task, see [LeRobot’s RoboTwin 2.0 evaluation protocol](https://huggingface.co/docs/lerobot/en/robotwin). The results above apply to their respective simulation protocols. On-site acceptance is assessed separately.
 
 ## Handoff and storage in one scene
 
