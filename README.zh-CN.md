@@ -255,3 +255,61 @@ python -m unittest discover -s tests -p "test_parcel_harness.py"
 对口语省略指令，可在 `plan` 或 `replay` 后添加 `--qwen`；该选项将低置信度子句发送至 DashScope，需配置上述环境变量。两个模式均保留对取消、目的地冲突及拆箱请求的检查。[口语集](tests/parcel_blind.jsonl) · [在线路由逐条结果](logs/parcel-routing-online.json)
 
 异常回放覆盖取件工位、定位、落点净空、夹持、释放、实测落位和工位专属反馈七个检查点。每个工具、每个故障各回放一次恢复成功、一次重试耗尽。182 个回放与 39 个拒识用例全部符合预期。每条日志包含模型生成场景的请求 ID，回放日志还记录合成观察、实际工具响应、命中的记忆及验收结果。全库 57 项自动化测试通过。[案例数据](tests/parcel_cases.jsonl) · [实际回放日志](logs/parcel-replay.jsonl) · [回放脚本](scripts/replay_parcel_cases.py)
+
+## 实验完成度与 ROS 2 包裹接口
+
+截至 2026-12-02，13 项快递任务已完成软件验收与 ROS 2 服务联调。各项证据的分母如下。
+
+| 实验 | 已归档结果 | 验证范围 |
+| --- | --- | --- |
+| 三任务留出与云端复验 | 3,000 + 30,000 个仿真回合；PPO 常规定位分别为 290/300、2,941/3,000，20 mm 偏差分别为 47/300、450/3,000 | 抽屉、交接、对折；两个批次使用不同种子和重训权重 |
+| 连续交接入屉与原三任务 ROS 回归 | 分别 9/9 和 9/9；指令反馈分别 13,200 和 8,400 次 | ROS 2／MuJoCo 闭环 |
+| 单项包裹翻面 | 四种工况各 100 回合，常规件在 1 N、4 N 下通过 16、100 次，重且低摩擦件通过 0、9 次 | 两次抓取翻面，单独的物理实验 |
+| π0.5 抽屉训练快照 | 训练 0/10 成功，策略更新 54 步、价值更新 256 步；验证与测试回合均为 0 | 抽屉训练记录；13 项快递的 π0.5 闭环成功率待测 |
+| 快递软件 | 1,300 条记忆，1,040 条进入索引；260 条同源留出，130 条独立措辞；182 个故障回放、39 个拒识用例通过 | 合成输入与工具响应；全库 57 项回归通过 |
+| 快递 ROS 2 服务 | Humble 下两个独立进程，133/133 次请求符合预期 | 每项 10 次，加六阶段计划、取消、未知工具各一次；使用合成工位反馈 |
+| 现场验收 | 尚无覆盖 13 项的实测成功率 | 待采集实机分拣、扫码、损伤、节拍与人工接管数据 |
+
+### 各工位验收信号与路由结果
+
+每行对应 100 条记忆、14 个异常回放、3 个拒识样本。后三列均为正确路由数。独立措辞集的两列使用相同的 10 条指令。
+
+| 工具 | 工位专属确认键 | 同源 /20 | 独立本地 /10 | 独立 + Qwen /10 |
+| --- | --- | ---: | ---: | ---: |
+| `induct` | `infeed_slot_occupied` | 19 | 2 | 10 |
+| `singulate` | `one_carton_in_slot` | 20 | 2 | 9 |
+| `present_label` | `label_in_frame` | 18 | 0 | 9 |
+| `weigh` | `scale_stable` | 19 | 4 | 10 |
+| `measure` | `inside_measurement_frame` | 18 | 7 | 9 |
+| `small_bin` | `small_bin_contains_carton` | 20 | 9 | 10 |
+| `large_bin` | `large_bin_contains_carton` | 19 | 7 | 10 |
+| `express` | `express_bin_confirmed` | 18 | 2 | 10 |
+| `fragile` | `carton_on_padding` | 20 | 3 | 8 |
+| `returns` | `returns_bin_confirmed` | 20 | 7 | 10 |
+| `damaged` | `isolated_from_outbound` | 19 | 5 | 10 |
+| `unreadable` | `held_for_manual_review` | 20 | 2 | 10 |
+| `dispatch` | `dispatch_tote_confirmed` | 20 | 9 | 10 |
+
+### ROS 2 服务调用
+
+节点位于既有的 `/jobs_tabletop_sim` 命名空间。`parcel/plan` 执行本地意图路由与工位连续性检查，按步骤返回工具名、策略提示和确认键。`parcel/check` 接收一次抓放的观测，按序返回验收轨迹、恢复动作与记忆。`valid_request=false` 表示工具或确认键错误；有效请求仍可返回 `success=false` 并指出需要恢复的阶段。两个服务均为无状态查询，调用方负责提供真实传感器反馈、关联纸盒与步骤及管理重试。双臂关节命令和反馈继续使用上文的 V10 控制话题。
+
+```bash
+# From the repository root, in a ROS 2 Humble shell
+source /opt/ros/humble/setup.bash
+ws="$HOME/parcel_ros_ws"
+colcon --log-base "$ws/log" build --base-paths ros2 --build-base "$ws/build" --install-base "$ws/install"
+source "$ws/install/setup.bash"
+python3 -m openarmx_project.harness.parcel.ros
+```
+
+```bash
+# Second terminal, same repository, ROS_DOMAIN_ID and overlay
+source /opt/ros/humble/setup.bash
+source "$HOME/parcel_ros_ws/install/setup.bash"
+ros2 service call /jobs_tabletop_sim/parcel/plan openarmx_parcel_interfaces/srv/PlanParcel "{instruction: '入站上料，然后上秤'}"
+ros2 service call /jobs_tabletop_sim/parcel/check openarmx_parcel_interfaces/srv/CheckParcel "{tool: weigh, location: 上料位, pose_valid: true, target_clear: true, grip_confirmed: true, released: true, observed_at: 秤台, confirmation_key: scale_stable, station_confirmed: true}"
+python3 -m scripts.check_parcel_ros
+```
+
+[PlanParcel.srv](ros2/openarmx_parcel_interfaces/srv/PlanParcel.srv) · [CheckParcel.srv](ros2/openarmx_parcel_interfaces/srv/CheckParcel.srv) · [DDS log](logs/parcel-ros2.json) · [Local routing](logs/parcel-routing.json) · [Qwen routing](logs/parcel-routing-online.json)

@@ -1,0 +1,17 @@
+string tool
+string location
+bool pose_valid
+bool target_clear
+bool grip_confirmed
+bool released
+string observed_at
+string confirmation_key
+bool station_confirmed
+---
+bool valid_request
+bool success
+string error
+string action
+string[] stages
+bool[] passed
+string memory_json

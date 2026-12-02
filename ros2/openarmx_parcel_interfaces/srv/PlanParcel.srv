@@ -1,0 +1,7 @@
+string instruction
+---
+bool accepted
+string error
+string[] tools
+string[] policy_prompts
+string[] confirmation_keys

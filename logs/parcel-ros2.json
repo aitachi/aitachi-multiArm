@@ -1,0 +1,538 @@
+{
+  "ros_distro": "humble",
+  "passed": 133,
+  "cases": [
+    {
+      "task": "induct",
+      "case": "plan"
+    },
+    {
+      "task": "induct",
+      "case": "complete"
+    },
+    {
+      "task": "induct",
+      "case": "source"
+    },
+    {
+      "task": "induct",
+      "case": "localize"
+    },
+    {
+      "task": "induct",
+      "case": "destination"
+    },
+    {
+      "task": "induct",
+      "case": "grasp"
+    },
+    {
+      "task": "induct",
+      "case": "release"
+    },
+    {
+      "task": "induct",
+      "case": "placement"
+    },
+    {
+      "task": "induct",
+      "case": "station"
+    },
+    {
+      "task": "induct",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "singulate",
+      "case": "plan"
+    },
+    {
+      "task": "singulate",
+      "case": "complete"
+    },
+    {
+      "task": "singulate",
+      "case": "source"
+    },
+    {
+      "task": "singulate",
+      "case": "localize"
+    },
+    {
+      "task": "singulate",
+      "case": "destination"
+    },
+    {
+      "task": "singulate",
+      "case": "grasp"
+    },
+    {
+      "task": "singulate",
+      "case": "release"
+    },
+    {
+      "task": "singulate",
+      "case": "placement"
+    },
+    {
+      "task": "singulate",
+      "case": "station"
+    },
+    {
+      "task": "singulate",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "present_label",
+      "case": "plan"
+    },
+    {
+      "task": "present_label",
+      "case": "complete"
+    },
+    {
+      "task": "present_label",
+      "case": "source"
+    },
+    {
+      "task": "present_label",
+      "case": "localize"
+    },
+    {
+      "task": "present_label",
+      "case": "destination"
+    },
+    {
+      "task": "present_label",
+      "case": "grasp"
+    },
+    {
+      "task": "present_label",
+      "case": "release"
+    },
+    {
+      "task": "present_label",
+      "case": "placement"
+    },
+    {
+      "task": "present_label",
+      "case": "station"
+    },
+    {
+      "task": "present_label",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "weigh",
+      "case": "plan"
+    },
+    {
+      "task": "weigh",
+      "case": "complete"
+    },
+    {
+      "task": "weigh",
+      "case": "source"
+    },
+    {
+      "task": "weigh",
+      "case": "localize"
+    },
+    {
+      "task": "weigh",
+      "case": "destination"
+    },
+    {
+      "task": "weigh",
+      "case": "grasp"
+    },
+    {
+      "task": "weigh",
+      "case": "release"
+    },
+    {
+      "task": "weigh",
+      "case": "placement"
+    },
+    {
+      "task": "weigh",
+      "case": "station"
+    },
+    {
+      "task": "weigh",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "measure",
+      "case": "plan"
+    },
+    {
+      "task": "measure",
+      "case": "complete"
+    },
+    {
+      "task": "measure",
+      "case": "source"
+    },
+    {
+      "task": "measure",
+      "case": "localize"
+    },
+    {
+      "task": "measure",
+      "case": "destination"
+    },
+    {
+      "task": "measure",
+      "case": "grasp"
+    },
+    {
+      "task": "measure",
+      "case": "release"
+    },
+    {
+      "task": "measure",
+      "case": "placement"
+    },
+    {
+      "task": "measure",
+      "case": "station"
+    },
+    {
+      "task": "measure",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "small_bin",
+      "case": "plan"
+    },
+    {
+      "task": "small_bin",
+      "case": "complete"
+    },
+    {
+      "task": "small_bin",
+      "case": "source"
+    },
+    {
+      "task": "small_bin",
+      "case": "localize"
+    },
+    {
+      "task": "small_bin",
+      "case": "destination"
+    },
+    {
+      "task": "small_bin",
+      "case": "grasp"
+    },
+    {
+      "task": "small_bin",
+      "case": "release"
+    },
+    {
+      "task": "small_bin",
+      "case": "placement"
+    },
+    {
+      "task": "small_bin",
+      "case": "station"
+    },
+    {
+      "task": "small_bin",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "large_bin",
+      "case": "plan"
+    },
+    {
+      "task": "large_bin",
+      "case": "complete"
+    },
+    {
+      "task": "large_bin",
+      "case": "source"
+    },
+    {
+      "task": "large_bin",
+      "case": "localize"
+    },
+    {
+      "task": "large_bin",
+      "case": "destination"
+    },
+    {
+      "task": "large_bin",
+      "case": "grasp"
+    },
+    {
+      "task": "large_bin",
+      "case": "release"
+    },
+    {
+      "task": "large_bin",
+      "case": "placement"
+    },
+    {
+      "task": "large_bin",
+      "case": "station"
+    },
+    {
+      "task": "large_bin",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "express",
+      "case": "plan"
+    },
+    {
+      "task": "express",
+      "case": "complete"
+    },
+    {
+      "task": "express",
+      "case": "source"
+    },
+    {
+      "task": "express",
+      "case": "localize"
+    },
+    {
+      "task": "express",
+      "case": "destination"
+    },
+    {
+      "task": "express",
+      "case": "grasp"
+    },
+    {
+      "task": "express",
+      "case": "release"
+    },
+    {
+      "task": "express",
+      "case": "placement"
+    },
+    {
+      "task": "express",
+      "case": "station"
+    },
+    {
+      "task": "express",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "fragile",
+      "case": "plan"
+    },
+    {
+      "task": "fragile",
+      "case": "complete"
+    },
+    {
+      "task": "fragile",
+      "case": "source"
+    },
+    {
+      "task": "fragile",
+      "case": "localize"
+    },
+    {
+      "task": "fragile",
+      "case": "destination"
+    },
+    {
+      "task": "fragile",
+      "case": "grasp"
+    },
+    {
+      "task": "fragile",
+      "case": "release"
+    },
+    {
+      "task": "fragile",
+      "case": "placement"
+    },
+    {
+      "task": "fragile",
+      "case": "station"
+    },
+    {
+      "task": "fragile",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "returns",
+      "case": "plan"
+    },
+    {
+      "task": "returns",
+      "case": "complete"
+    },
+    {
+      "task": "returns",
+      "case": "source"
+    },
+    {
+      "task": "returns",
+      "case": "localize"
+    },
+    {
+      "task": "returns",
+      "case": "destination"
+    },
+    {
+      "task": "returns",
+      "case": "grasp"
+    },
+    {
+      "task": "returns",
+      "case": "release"
+    },
+    {
+      "task": "returns",
+      "case": "placement"
+    },
+    {
+      "task": "returns",
+      "case": "station"
+    },
+    {
+      "task": "returns",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "damaged",
+      "case": "plan"
+    },
+    {
+      "task": "damaged",
+      "case": "complete"
+    },
+    {
+      "task": "damaged",
+      "case": "source"
+    },
+    {
+      "task": "damaged",
+      "case": "localize"
+    },
+    {
+      "task": "damaged",
+      "case": "destination"
+    },
+    {
+      "task": "damaged",
+      "case": "grasp"
+    },
+    {
+      "task": "damaged",
+      "case": "release"
+    },
+    {
+      "task": "damaged",
+      "case": "placement"
+    },
+    {
+      "task": "damaged",
+      "case": "station"
+    },
+    {
+      "task": "damaged",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "unreadable",
+      "case": "plan"
+    },
+    {
+      "task": "unreadable",
+      "case": "complete"
+    },
+    {
+      "task": "unreadable",
+      "case": "source"
+    },
+    {
+      "task": "unreadable",
+      "case": "localize"
+    },
+    {
+      "task": "unreadable",
+      "case": "destination"
+    },
+    {
+      "task": "unreadable",
+      "case": "grasp"
+    },
+    {
+      "task": "unreadable",
+      "case": "release"
+    },
+    {
+      "task": "unreadable",
+      "case": "placement"
+    },
+    {
+      "task": "unreadable",
+      "case": "station"
+    },
+    {
+      "task": "unreadable",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "dispatch",
+      "case": "plan"
+    },
+    {
+      "task": "dispatch",
+      "case": "complete"
+    },
+    {
+      "task": "dispatch",
+      "case": "source"
+    },
+    {
+      "task": "dispatch",
+      "case": "localize"
+    },
+    {
+      "task": "dispatch",
+      "case": "destination"
+    },
+    {
+      "task": "dispatch",
+      "case": "grasp"
+    },
+    {
+      "task": "dispatch",
+      "case": "release"
+    },
+    {
+      "task": "dispatch",
+      "case": "placement"
+    },
+    {
+      "task": "dispatch",
+      "case": "station"
+    },
+    {
+      "task": "dispatch",
+      "case": "wrong_confirmation_key"
+    },
+    {
+      "task": "sequence",
+      "case": "six_stages"
+    },
+    {
+      "task": "sequence",
+      "case": "cancel"
+    },
+    {
+      "task": "unknown",
+      "case": "invalid_tool"
+    }
+  ]
+}

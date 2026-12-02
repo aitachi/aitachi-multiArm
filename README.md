@@ -250,3 +250,61 @@ The openpi adapter passes an embodiment-specific observation and the selected pr
 A separate prompt generated 130 conversational requests, excluded from retrieval. Local routing produced 59 correct, 1 incorrect and 70 abstained decisions. With Qwen fallback the counts were 125, 2 and 3. Pass `--qwen` to `plan` or `replay` to send low-confidence clauses to DashScope. [Evaluation requests](tests/parcel_blind.jsonl) · [Online predictions](logs/parcel-routing-online.json)
 
 Qwen supplied 182 fault descriptions and 39 requests requiring rejection or clarification. Each of the seven checkpoints per tool has a corrected attempt and a retry-exhaustion case. All 221 expectations passed. Logs pair the generation ID with synthetic observations, actual responses and retrieved memories. The full regression suite passed 57 tests. [Case data](tests/parcel_cases.jsonl) · [Replay log](logs/parcel-replay.jsonl) · [Replay script](scripts/replay_parcel_cases.py)
+
+## Experiment coverage and ROS 2 parcel services
+
+As of 2026-12-02, all 13 parcel tools have passed software and ROS 2 service checks. Each experiment has its own denominator.
+
+| Experiment | Archived result | Scope |
+| --- | --- | --- |
+| Held-out and cloud replication | 3,000 + 30,000 simulation episodes. PPO nominal: 290/300 and 2,941/3,000. With 20 mm offset: 47/300 and 450/3,000 | Drawer, handoff and fold; seeds and refitted weights differ by batch |
+| Continuous handoff-to-storage and three original ROS regressions | 9/9 and 9/9, with 13,200 and 8,400 command/feedback pairs respectively | ROS 2 / MuJoCo closed loop |
+| Parcel flipping | Four conditions × 100 episodes. Normal carton at 1 N and 4 N: 16 and 100 successes. Heavy, low-friction carton: 0 and 9 | Separate two-grasp physics experiment |
+| π0.5 drawer snapshot | 0/10 successful training episodes, 54 policy and 256 value updates; zero validation and test episodes | Drawer training only; closed-loop π0.5 success for the 13 parcel tasks is unmeasured |
+| Parcel software | 1,300 memories, 1,040 indexed; 260 same-generator holdouts, 130 independent phrasings; 182 fault replays and 39 rejection cases passed | Synthetic inputs and tool responses; 57 regression tests passed |
+| Parcel ROS 2 services | 133/133 calls returned the expected result across two Humble processes | Ten per tool plus a six-stage plan, cancellation and unknown tool; synthetic station feedback |
+| Physical acceptance | No measured success rate across the 13 tasks | Sorting, scan rate, damage, cycle time and interventions await workcell trials |
+
+### Station evidence and routing by task
+
+Each row represents 100 memories, 14 fault replays and three rejection cases. The last three columns count correct routes. Both independent evaluations use the same ten requests per task.
+
+| Tool | Station confirmation key | Holdout /20 | Independent local /10 | Independent + Qwen /10 |
+| --- | --- | ---: | ---: | ---: |
+| `induct` | `infeed_slot_occupied` | 19 | 2 | 10 |
+| `singulate` | `one_carton_in_slot` | 20 | 2 | 9 |
+| `present_label` | `label_in_frame` | 18 | 0 | 9 |
+| `weigh` | `scale_stable` | 19 | 4 | 10 |
+| `measure` | `inside_measurement_frame` | 18 | 7 | 9 |
+| `small_bin` | `small_bin_contains_carton` | 20 | 9 | 10 |
+| `large_bin` | `large_bin_contains_carton` | 19 | 7 | 10 |
+| `express` | `express_bin_confirmed` | 18 | 2 | 10 |
+| `fragile` | `carton_on_padding` | 20 | 3 | 8 |
+| `returns` | `returns_bin_confirmed` | 20 | 7 | 10 |
+| `damaged` | `isolated_from_outbound` | 19 | 5 | 10 |
+| `unreadable` | `held_for_manual_review` | 20 | 2 | 10 |
+| `dispatch` | `dispatch_tote_confirmed` | 20 | 9 | 10 |
+
+### Calling the ROS 2 services
+
+The node shares the existing `/jobs_tabletop_sim` namespace. `parcel/plan` applies local routing and station continuity checks, returning ordered tool names, prompts and confirmation keys. `parcel/check` evaluates one observed attempt, returning the stage trace, recovery action and retrieved memory. An unknown tool or mismatched key yields `valid_request=false`. A valid observation may still yield `success=false` and a recovery action. Both services are stateless. The caller supplies sensor evidence, associates cartons with steps and manages retries. Joint commands and feedback use the V10 controller topics documented above.
+
+```bash
+# From the repository root, in a ROS 2 Humble shell
+source /opt/ros/humble/setup.bash
+ws="$HOME/parcel_ros_ws"
+colcon --log-base "$ws/log" build --base-paths ros2 --build-base "$ws/build" --install-base "$ws/install"
+source "$ws/install/setup.bash"
+python3 -m openarmx_project.harness.parcel.ros
+```
+
+```bash
+# Second terminal, same repository, ROS_DOMAIN_ID and overlay
+source /opt/ros/humble/setup.bash
+source "$HOME/parcel_ros_ws/install/setup.bash"
+ros2 service call /jobs_tabletop_sim/parcel/plan openarmx_parcel_interfaces/srv/PlanParcel "{instruction: '入站上料，然后上秤'}"
+ros2 service call /jobs_tabletop_sim/parcel/check openarmx_parcel_interfaces/srv/CheckParcel "{tool: weigh, location: 上料位, pose_valid: true, target_clear: true, grip_confirmed: true, released: true, observed_at: 秤台, confirmation_key: scale_stable, station_confirmed: true}"
+python3 -m scripts.check_parcel_ros
+```
+
+[PlanParcel.srv](ros2/openarmx_parcel_interfaces/srv/PlanParcel.srv) · [CheckParcel.srv](ros2/openarmx_parcel_interfaces/srv/CheckParcel.srv) · [DDS log](logs/parcel-ros2.json) · [Local routing](logs/parcel-routing.json) · [Qwen routing](logs/parcel-routing-online.json)
