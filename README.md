@@ -308,3 +308,29 @@ python3 -m scripts.check_parcel_ros
 ```
 
 [PlanParcel.srv](ros2/openarmx_parcel_interfaces/srv/PlanParcel.srv) · [CheckParcel.srv](ros2/openarmx_parcel_interfaces/srv/CheckParcel.srv) · [DDS log](logs/parcel-ros2.json) · [Local routing](logs/parcel-routing.json) · [Qwen routing](logs/parcel-routing-online.json)
+
+### Parcel tool selection and invocation
+
+Use the requested operation and the current pickup station together. Upstream systems supply size, priority, fragile, return and damage classifications. When a carton has multiple flags, the caller must specify the intended bin; the framework defines no business priority among flags.
+
+From the repository root, run `python -m openarmx_project.harness.parcel plan "instruction"` with any example below or with the exact tool ID. The planner returns the tool and policy prompt. The Chinese station names below are the literal values accepted by the observation interface.
+
+| When to select | Example instruction | Selected tool | Allowed pickup → destination | Station evidence |
+| --- | --- | --- | --- | --- |
+| A newly received carton needs induction | 把纸盒送到上料位 | `induct` | 接收台 → 上料位 | Carton occupies the infeed slot · `infeed_slot_occupied` |
+| One accessible carton must be separated from its neighbors | 把纸盒送到单件格 | `singulate` | 疏排区 / 上料位 → 单件格 | Exactly one carton occupies the slot · `one_carton_in_slot` |
+| A visible, face-up label needs camera inspection | 把纸盒送到面单相机区 | `present_label` | 上料位 / 单件格 → 面单相机区 | Label lies within the camera frame · `label_in_frame` |
+| A scale reading is required | 把纸盒送到秤台 | `weigh` | 上料位 / 面单相机区 → 秤台 | Scale stabilizes after release · `scale_stable` |
+| A dimensioning station must measure the carton | 把纸盒送到测量框 | `measure` | 上料位 / 秤台 → 测量框 | Entire carton is inside the frame · `inside_measurement_frame` |
+| Upstream classification is small | 把纸盒送到小件筐 | `small_bin` | 分拣台 / 测量框 / 面单相机区 → 小件筐 | Carton is inside the small bin · `small_bin_contains_carton` |
+| Classified as large and within gripper capacity | 把纸盒送到大件筐 | `large_bin` | 分拣台 / 测量框 / 面单相机区 → 大件筐 | Carton is inside the large bin · `large_bin_contains_carton` |
+| Order carries an express flag | 把纸盒送到加急筐 | `express` | 分拣台 / 测量框 / 面单相机区 → 加急筐 | Carton is in the express tote · `express_bin_confirmed` |
+| Parcel carries a fragile flag | 把纸盒送到软垫筐 | `fragile` | 分拣台 / 测量框 / 面单相机区 → 软垫筐 | Carton rests on the padding · `carton_on_padding` |
+| A return has been authorized upstream | 把纸盒送到退件筐 | `returns` | 分拣台 / 测量框 / 面单相机区 → 退件筐 | Carton is in the returns tote · `returns_bin_confirmed` |
+| Outer damage is confirmed and the carton remains grippable | 把纸盒送到破损隔离格 | `damaged` | 分拣台 / 测量框 / 面单相机区 → 破损隔离格 | Damaged carton is isolated from outbound parcels · `isolated_from_outbound` |
+| A prior scan failed and manual review is required | 把纸盒送到无码待查格 | `unreadable` | 分拣台 / 测量框 / 面单相机区 → 无码待查格 | Carton is held in the review slot · `held_for_manual_review` |
+| Outbound review is complete and the tote is assigned | 把纸盒送到发运周转箱 | `dispatch` | 复核台 → 发运周转箱 | Carton is in the assigned dispatch tote · `dispatch_tote_confirmed` |
+
+**Selection.** The router checks for cancellation, ambiguous alternatives and unsupported unpacking, then matches tool IDs, task names and destinations. Other wording is ranked by character-bigram Jaccard similarity against local memories. The best score must reach 0.19 and lead the best competing tool by at least 0.045. Low confidence requests clarification by default; CLI users can enable model fallback with `--qwen`. For a sequence, each destination must be an allowed pickup for the next tool.
+
+**Invocation and completion.** Call the ROS 2 `parcel/plan` service above and read the corresponding `tools[i]`, `policy_prompts[i]` and `confirmation_keys[i]`. After an attempt, submit the tool ID and evidence for source, localization, clearance, grip, release, observed destination and station confirmation to `parcel/check`. Python callers use `invoke(tool, observation)` with the tool-specific boolean field; ROS callers supply `confirmation_key` and `station_confirmed`. On failure, use the returned `action` and collect fresh evidence. Record completion only on `success=true`. Planning and checking do not send joint commands. [Router and checks](openarmx_project/harness/parcel/__init__.py) · [Missed-grasp replay example](openarmx_project/harness/parcel/example.json)

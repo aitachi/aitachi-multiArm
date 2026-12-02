@@ -12,7 +12,7 @@ Harness 将长程指令拆为可检查的执行阶段。抓取未达标且原臂
 
 ## 任务名片
 
-| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面 | 毛巾对折 · 俯视 | 快递件翻面 · 侧视（H3 生成） |
+| 抽屉收纳 · 侧视 | 抽屉收纳 · 正面 | 毛巾对折 · 俯视 | 快递件翻面 · 侧视 |
 |---|---|---|---|
 | ![抽屉收纳侧视](media/drawer/side.gif) | ![抽屉收纳正面](media/drawer/front.gif) | ![毛巾对折俯视](media/fold/overhead.gif) | ![双臂分两次夹放，将快递件翻面](media/parcel/side-two-grasps.gif) |
 | 左臂拉开抽屉，右臂将方块放入。 | 从正面观察夹爪将方块放进抽屉的动作。 | 从上方观察双臂配合，将毛巾对折。 | 两次夹起并放下快递件，调整面单朝向。 |
@@ -313,3 +313,29 @@ python3 -m scripts.check_parcel_ros
 ```
 
 [PlanParcel.srv](ros2/openarmx_parcel_interfaces/srv/PlanParcel.srv) · [CheckParcel.srv](ros2/openarmx_parcel_interfaces/srv/CheckParcel.srv) · [DDS log](logs/parcel-ros2.json) · [Local routing](logs/parcel-routing.json) · [Qwen routing](logs/parcel-routing-online.json)
+
+### 包裹工具调用与场景对照
+
+先确定业务目的，再检查当前工位是否允许取件。大小、加急、易碎、退件和破损等标记由上游提供。一个纸盒同时满足多种分类时，由调用方明确本次目的筐；框架没有定义这些分类的业务优先级。
+
+在仓库根目录运行 `python -m openarmx_project.harness.parcel plan "指令"`，将下表任一示例替换“指令”，即可查看选中的工具和策略提示。已有工具 ID 的调用方也可以直接把 ID 传给 `plan`。工位列列出了接口接受的中文位置值。
+
+| 业务场景 | 可执行的示例指令 | 返回的工具 | 允许取件位置 → 目的位置 | 专属验收条件 |
+| --- | --- | --- | --- | --- |
+| 新到的一件纸盒需要进入上料位 | 把纸盒送到上料位 | `induct` | 接收台 → 上料位 | 纸盒居中占据上料位 · `infeed_slot_occupied` |
+| 需要从已有夹取间隙的纸盒中分出一件 | 把纸盒送到单件格 | `singulate` | 疏排区 / 上料位 → 单件格 | 单件格内只有一个纸盒 · `one_carton_in_slot` |
+| 面单朝上，需要送到相机视野内复核 | 把纸盒送到面单相机区 | `present_label` | 上料位 / 单件格 → 面单相机区 | 面单在相机视野内 · `label_in_frame` |
+| 需要外部电子秤读取重量 | 把纸盒送到秤台 | `weigh` | 上料位 / 面单相机区 → 秤台 | 松爪后秤面读数稳定 · `scale_stable` |
+| 需要在固定测量框测量外形尺寸 | 把纸盒送到测量框 | `measure` | 上料位 / 秤台 → 测量框 | 整件完全进入测量框 · `inside_measurement_frame` |
+| 上游已标为小件 | 把纸盒送到小件筐 | `small_bin` | 分拣台 / 测量框 / 面单相机区 → 小件筐 | 小件筐内确认有该件 · `small_bin_contains_carton` |
+| 上游已标为大件且仍在夹具能力内 | 把纸盒送到大件筐 | `large_bin` | 分拣台 / 测量框 / 面单相机区 → 大件筐 | 大件筐内确认有该件 · `large_bin_contains_carton` |
+| 订单已标为加急 | 把纸盒送到加急筐 | `express` | 分拣台 / 测量框 / 面单相机区 → 加急筐 | 确认纸盒进入加急筐 · `express_bin_confirmed` |
+| 上游已标为易碎件 | 把纸盒送到软垫筐 | `fragile` | 分拣台 / 测量框 / 面单相机区 → 软垫筐 | 纸盒落稳在软垫上 · `carton_on_padding` |
+| 该件已进入退货流程 | 把纸盒送到退件筐 | `returns` | 分拣台 / 测量框 / 面单相机区 → 退件筐 | 确认纸盒进入退件筐 · `returns_bin_confirmed` |
+| 外包装已判定破损，纸盒仍可稳定夹持 | 把纸盒送到破损隔离格 | `damaged` | 分拣台 / 测量框 / 面单相机区 → 破损隔离格 | 破损件与正常出库件隔离 · `isolated_from_outbound` |
+| 已读码失败，需要留待人工处理 | 把纸盒送到无码待查格 | `unreadable` | 分拣台 / 测量框 / 面单相机区 → 无码待查格 | 纸盒已留在待查格 · `held_for_manual_review` |
+| 复核通过，已指定发运周转箱 | 把纸盒送到发运周转箱 | `dispatch` | 复核台 → 发运周转箱 | 确认纸盒进入指定发运箱 · `dispatch_tote_confirmed` |
+
+**如何确定工具。** 路由先检查取消、未指定目的地的选择题及拆箱等请求，再匹配工具 ID、任务名和目的工位。其余措辞与本地记忆按字符二元组 Jaccard 相似度匹配，最高分须至少为 0.19，且领先其他工具至少 0.045。低置信度时默认请求澄清，CLI 显式添加 `--qwen` 可调用模型辅助分类。多段计划还要求前一工具的目的工位属于下一工具允许的取件位置。
+
+**如何调用并确认完成。** ROS 2 客户端先调用上文的 `parcel/plan`，读取同一步的 `tools[i]`、`policy_prompts[i]` 和 `confirmation_keys[i]`。执行端完成一次尝试后，以 `parcel/check` 提交工具 ID、取件位置、定位、落点净空、夹持、释放、实测落位及专属确认信号。Python 调用为 `invoke(tool, observation)`，其中专属确认键直接作为布尔字段；ROS 请求使用 `confirmation_key` 和 `station_confirmed`。任务失败时按返回的 `action` 处理并重新采集观察；只有全部检查通过、返回 `success=true` 才能记录本步完成。规划和验收服务本身不发送关节命令。[路由与验收实现](openarmx_project/harness/parcel/__init__.py) · [带抓取恢复的回放样例](openarmx_project/harness/parcel/example.json)
