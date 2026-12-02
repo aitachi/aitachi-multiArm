@@ -12,7 +12,7 @@ The harness breaks long-horizon instructions into stages that can be checked ind
 
 ## Task cards
 
-| Drawer storage · side | Drawer storage · front | Towel folding · overhead | Parcel flip · side (H3-generated) |
+| Drawer storage · side | Drawer storage · front | Towel folding · overhead | Parcel flip · side |
 |---|---|---|---|
 | ![Drawer side](media/drawer/side.gif) | ![Drawer front](media/drawer/front.gif) | ![Towel folding](media/fold/overhead.gif) | ![Two successive grasps flip the parcel](media/parcel/side-two-grasps.gif) |
 | The left arm opens the drawer while the right arm places the block inside. | The front view shows the gripper lowering the block into the drawer. | The overhead view shows both arms folding the towel in half. | Two successive grasps turn the parcel to orient its label. |
