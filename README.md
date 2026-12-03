@@ -257,7 +257,7 @@ As of 2026-12-02, all 13 parcel tools have passed software and ROS 2 service che
 
 | Experiment | Archived result | Scope |
 | --- | --- | --- |
-| Held-out and cloud replication | 3,000 + 30,000 simulation episodes. PPO nominal: 290/300 and 2,941/3,000. With 20 mm offset: 47/300 and 450/3,000 | Drawer, handoff and fold; seeds and refitted weights differ by batch |
+| Held-out and cloud replication | 3,000 + 30,000 simulation episodes. PPO nominal: 290/300 and 2,941/3,000. With 20 mm offset: 47/300 and 450/3,000. In the cloud replication, PPO fell from 98.03% to 15.00% (83.03 percentage points). The fixed firm-grip baseline matched the PPO counts in both conditions. [Per-task counts](results/cloud30k/summary.csv) | Drawer, handoff and fold; seeds and refitted weights differ by batch |
 | Continuous handoff-to-storage and three original ROS regressions | 9/9 and 9/9, with 13,200 and 8,400 command/feedback pairs respectively | ROS 2 / MuJoCo closed loop |
 | Parcel flipping | Four conditions × 100 episodes. Normal carton at 1 N and 4 N: 16 and 100 successes. Heavy, low-friction carton: 0 and 9 | Separate two-grasp physics experiment |
 | π0.5 drawer snapshot | 0/10 successful training episodes, 54 policy and 256 value updates; zero validation and test episodes | Drawer training only; closed-loop π0.5 success for the 13 parcel tasks is unmeasured |
